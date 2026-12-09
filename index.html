@@ -1,0 +1,3552 @@
+<!doctype html>
+<html lang="zh-CN" data-v8-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WOO X Homepage Revamp · 新版WOOX官网</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <style>
+    @font-face {
+      font-family: 'Geist';
+      src: url('./assets/geist-variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Power Grotesk';
+      src: local('Power Grotesk Medium'), local('PowerGrotesk-Medium');
+      font-style: normal;
+      font-weight: 500;
+    }
+
+    @font-face {
+      font-family: 'Power Grotesk';
+      src: local('Power Grotesk Ultra Bold'), local('PowerGrotesk-UltraBold');
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    :root {
+      --font-display: 'Power Grotesk', 'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-sans: 'Geist', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+
+      --jade-200: #40f78a;
+      --jade-300: #00de6e;
+      --jade-400: #00d17a;
+      --jade-600: #00b373;
+      --brand-primary: var(--jade-300);
+
+      --text-l1: rgba(0, 0, 0, 0.90);
+      --text-l2: rgba(0, 0, 0, 0.60);
+      --text-l3: rgba(0, 0, 0, 0.42);
+      --text-l4: rgba(0, 0, 0, 0.16);
+
+      --line-default: rgba(0, 0, 0, 0.07);
+      --line-medium: rgba(0, 0, 0, 0.12);
+      --line-heavy: rgba(0, 0, 0, 0.28);
+
+      --bg-l0: #edf0f1;
+      --bg-body: #ffffff;
+      --bg-card: #ffffff;
+      --surface-1: #f6f8f7;
+      --surface-2: #edf2ef;
+      --surface-floating: #ffffff;
+      --contrast-100: #000000;
+      --bg-dimlayer: rgba(10, 14, 18, 0.50);
+      --jade-ink: #009c57;
+      --jade-soft-bg: rgba(0, 222, 110, 0.10);
+      --jade-soft-border: rgba(0, 222, 110, 0.30);
+      --jade-glow: rgba(0, 222, 110, 0.18);
+
+      --shadow-card: 0 20px 54px rgba(10, 48, 31, 0.08);
+      --shadow-float: 0 32px 90px rgba(10, 48, 31, 0.15);
+      --ratio-top: #000000;
+      --ratio-bottom: rgba(0, 0, 0, 0.34);
+
+      --st-revise-bg: rgba(217, 119, 6, 0.10);
+      --st-revise-border: rgba(217, 119, 6, 0.28);
+      --st-revise-ink: #b45309;
+      --st-eval-bg: rgba(37, 99, 235, 0.09);
+      --st-eval-border: rgba(37, 99, 235, 0.26);
+      --st-eval-ink: #1d4ed8;
+
+      --radius-control: 10px;
+      --radius-lg: 24px;
+    }
+
+    html[data-v8-theme='dark'] {
+      --text-l1: rgba(255, 255, 255, 0.94);
+      --text-l2: rgba(255, 255, 255, 0.62);
+      --text-l3: rgba(255, 255, 255, 0.42);
+      --text-l4: rgba(255, 255, 255, 0.16);
+
+      --line-default: rgba(255, 255, 255, 0.08);
+      --line-medium: rgba(255, 255, 255, 0.14);
+      --line-heavy: rgba(255, 255, 255, 0.30);
+
+      --bg-l0: #080a0e;
+      --bg-body: #0f1218;
+      --bg-card: #151a22;
+      --surface-1: #181e27;
+      --surface-2: #1f2631;
+      --surface-floating: #1d232d;
+      --contrast-100: #ffffff;
+      --bg-dimlayer: rgba(4, 6, 10, 0.74);
+      --jade-ink: #00de6e;
+      --jade-soft-bg: rgba(0, 222, 110, 0.12);
+      --jade-soft-border: rgba(0, 222, 110, 0.34);
+      --jade-glow: rgba(0, 222, 110, 0.20);
+
+      --shadow-card: 0 22px 60px rgba(0, 0, 0, 0.40);
+      --shadow-float: 0 36px 96px rgba(0, 0, 0, 0.62);
+      --ratio-top: #ffffff;
+      --ratio-bottom: rgba(255, 255, 255, 0.38);
+
+      --st-revise-bg: rgba(245, 158, 11, 0.14);
+      --st-revise-border: rgba(245, 158, 11, 0.32);
+      --st-revise-ink: #f5b942;
+      --st-eval-bg: rgba(96, 165, 250, 0.14);
+      --st-eval-border: rgba(96, 165, 250, 0.32);
+      --st-eval-ink: #7cb3fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-l0);
+      color: var(--text-l1);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-body);
+    }
+
+    .deck-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-body);
+      overflow: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Ambient subtle corner light inside stage */
+    .stage-ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(50vw 45vh at 92% 8%, rgba(0, 222, 110, 0.06), transparent 68%),
+        radial-gradient(42vw 40vh at 6% 92%, rgba(0, 222, 110, 0.045), transparent 70%);
+      z-index: 0;
+    }
+
+    /* Header Chrome — Edge-to-Edge Native */
+    .stage-header {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: clamp(58px, 7vh, 72px);
+      padding: 0 clamp(28px, 4vw, 68px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .stage-header > * { pointer-events: auto; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-lockup img { height: 20px; width: auto; display: block; }
+    .brand-divider { width: 1px; height: 14px; background: var(--line-medium); }
+    .brand-tag { font-family: var(--font-display); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-l3); }
+    .stage-controls { display: inline-flex; align-items: center; gap: 8px; }
+
+    .ctrl-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line-medium);
+      background: color-mix(in srgb, var(--surface-1) 85%, transparent);
+      backdrop-filter: blur(8px);
+      color: var(--text-l2);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--text-l1); border-color: var(--line-heavy); }
+    .ctrl-btn:disabled { opacity: 0.32; cursor: default; }
+    .ctrl-btn--icon { width: 32px; padding: 0; justify-content: center; }
+
+    .ctrl-btn--primary {
+      background: var(--brand-primary);
+      border-color: transparent;
+      color: #0a0c10;
+      font-weight: 600;
+    }
+    .ctrl-btn--primary:hover { background: var(--jade-200) !important; color: #0a0c10 !important; border-color: transparent !important; transform: translateY(-1px); }
+
+    /* Footer Chrome — Edge-to-Edge Native */
+    .stage-footer {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: clamp(48px, 5.8vh, 58px);
+      padding: 0 clamp(28px, 4vw, 68px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+      border-top: 1px solid var(--line-default);
+      background: color-mix(in srgb, var(--bg-body) 88%, transparent);
+      backdrop-filter: blur(8px);
+    }
+
+    .footer-meta { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--text-l3); }
+    .footer-section-name { color: var(--text-l2); font-weight: 500; }
+    .footer-nav { display: flex; align-items: center; gap: 12px; }
+    .slide-counter { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-l2); min-width: 52px; text-align: center; }
+
+    .progress-track { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--line-default); z-index: 40; }
+    .progress-fill { height: 100%; background: var(--brand-primary); width: 11.1%; transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* ============================================================
+       KEYNOTE CHOREOGRAPHED MOTION SYSTEM
+       ============================================================ */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(0, 222, 110, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 222, 110, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 222, 110, 0); }
+    }
+
+    .slides-root { position: relative; width: 100%; height: 100%; z-index: 1; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(68px, 8.2vh, 92px) clamp(32px, 4.4vw, 76px) clamp(58px, 7vh, 76px);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .slide > * {
+      width: 100%;
+      max-width: 1680px;
+      margin-inline: auto;
+    }
+
+    .slides-root.is-ready .slide {
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+    }
+
+    .slide.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    /* Staggered reveal on active slide */
+    .slides-root.is-ready .slide [data-anim] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--d, 0) * 65ms);
+    }
+
+    .slides-root.is-ready .slide.is-active [data-anim] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slides-root.is-ready .slide [data-anim-line] {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--d, 1) * 70ms);
+    }
+
+    .slides-root.is-ready .slide.is-active [data-anim-line] {
+      transform: scaleX(1);
+    }
+
+    /* Typography & Accents */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--jade-ink);
+      margin-bottom: 10px;
+    }
+
+    .kicker-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--brand-primary); display: inline-block; }
+
+    .slide-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: clamp(14px, 2vh, 22px);
+      margin-bottom: clamp(16px, 2.4vh, 26px);
+      border-bottom: 1px solid var(--line-default);
+      flex-shrink: 0;
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 2.75vw, 46px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--contrast-100);
+      white-space: nowrap;
+    }
+
+    .slide-title span.cn {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--text-l2);
+      font-size: clamp(18px, 1.55vw, 24px);
+      margin-left: 14px;
+      letter-spacing: 0;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(13.5px, 1.05vw, 16px);
+      line-height: 1.45;
+      color: var(--text-l2);
+      max-width: 520px;
+      text-align: right;
+    }
+
+    .hl {
+      color: var(--jade-ink);
+      font-weight: 600;
+    }
+
+    .gradient-num {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, var(--ratio-top) 0%, var(--ratio-bottom) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      background: var(--surface-2);
+      color: var(--text-l2);
+      border: 1px solid var(--line-default);
+    }
+
+    .pill--jade { background: var(--jade-soft-bg); color: var(--jade-ink); border-color: var(--jade-soft-border); }
+
+    .is-clickable { cursor: pointer; }
+    .is-clickable:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; border-radius: 10px; }
+
+    .img-dark { display: none !important; }
+    .img-light { display: block !important; }
+    html[data-v8-theme='dark'] .img-dark { display: block !important; }
+    html[data-v8-theme='dark'] .img-light { display: none !important; }
+
+    /* ============================================================
+       SLIDE 01: CINEMATIC COVER
+       ============================================================ */
+    .cover-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.96fr 1.24fr;
+      gap: clamp(32px, 4vw, 64px);
+      align-items: center;
+      min-height: 0;
+    }
+
+    .cover-accent-bar {
+      width: 48px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      margin-bottom: 22px;
+    }
+
+    .cover-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 5vw, 84px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--contrast-100);
+      margin-bottom: clamp(14px, 2vh, 22px);
+    }
+
+    .cover-copy .cover-cn {
+      font-size: clamp(22px, 1.9vw, 30px);
+      font-weight: 500;
+      color: var(--text-l1);
+      margin-bottom: clamp(12px, 1.8vh, 20px);
+      line-height: 1.3;
+    }
+
+    .cover-copy .cover-desc {
+      font-size: clamp(15px, 1.15vw, 18px);
+      line-height: 1.7;
+      color: var(--text-l2);
+      max-width: 500px;
+      margin-bottom: clamp(26px, 4vh, 44px);
+    }
+
+    .cover-visual {
+      position: relative;
+      height: 100%;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-glow {
+      position: absolute;
+      width: 85%;
+      height: 75%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--jade-glow), transparent 68%);
+      filter: blur(32px);
+      pointer-events: none;
+    }
+
+    .cover-desktop-frame {
+      position: relative;
+      width: 100%;
+      max-width: min(760px, 50vw);
+      border-radius: 18px;
+      padding: 10px;
+      background: color-mix(in srgb, var(--surface-1) 90%, transparent);
+      border: 1px solid var(--line-medium);
+      box-shadow: var(--shadow-float);
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .cover-desktop-frame img { width: 100%; height: auto; border-radius: 10px; display: block; }
+
+    /* ============================================================
+       SLIDE 02: PROJECT BACKGROUND (2x2 BORDERLESS KEYNOTE GRID)
+       ============================================================ */
+    .bg-full-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .bg-pillars {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      min-height: 0;
+      border-top: 1px solid var(--line-default);
+      border-bottom: 1px solid var(--line-default);
+    }
+
+    .bg-pillar {
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 22px 32px 18px;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      border-top: 3px solid transparent;
+      transition: border-top-color 0.42s ease, background-color 0.42s ease, opacity 0.48s ease;
+    }
+
+    .bg-pillar::-webkit-scrollbar { display: none; }
+    .bg-pillar:nth-child(odd) { padding-left: 8px; }
+    .bg-pillar:nth-child(even) { border-left: 1px solid var(--line-default); padding-right: 8px; }
+    .bg-pillar:nth-child(1), .bg-pillar:nth-child(2) { border-bottom: 1px solid var(--line-default); }
+
+    .bg-pillar:hover {
+      border-top-color: var(--jade-soft-border);
+      background: color-mix(in srgb, var(--surface-1) 60%, transparent);
+    }
+
+    .bg-pillar > div:first-child {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bg-pillar > div:first-child,
+    .bg-pillar .bg-pillar-top .pill,
+    .bg-pillar .bg-pain,
+    .bg-pillar .bg-pillar-foot {
+      transform-origin: left top;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+    }
+
+    .bg-pillar.is-expanded {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--jade-soft-bg) 42%, transparent) 0%, transparent 100%);
+      border-top-color: var(--brand-primary);
+      padding-top: 16px;
+      padding-bottom: 14px;
+    }
+
+    .bg-pillar.is-expanded > div:first-child { flex: 0 0 auto; }
+    .bg-pillar.is-expanded .bg-pillar-top { margin-bottom: 6px; }
+    .bg-pillar.is-expanded .bg-row-num { font-size: 34px; }
+    .bg-pillar.is-expanded h3 { font-size: 22px; margin-bottom: 4px; }
+    .bg-pillar.is-expanded p { margin-bottom: 8px; }
+    .bg-pillar.is-expanded .bg-pain { margin-top: 0; }
+    .bg-pillar.is-expanded .inline-detail { margin-top: 10px; padding-top: 8px; }
+    .bg-pillar.is-expanded .inline-detail-head { margin-bottom: 4px; }
+    .bg-pillar.is-expanded .bg-pillar-foot { margin-top: 8px; }
+
+    .bg-pillar.is-compressed {
+      opacity: 0.56;
+    }
+
+    .bg-pillar.is-compressed:hover { opacity: 0.94; }
+    .bg-pillar.is-compressed .bg-pillar-top .pill { opacity: 0.50; }
+    .bg-pillar.is-compressed .bg-pain { opacity: 0.60; }
+    .bg-pillar.is-compressed .bg-pillar-foot { opacity: 0.60; }
+
+    .bg-pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .bg-row-num {
+      font-size: 46px;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+
+    .bg-pillar h3 {
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--contrast-100);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .bg-pillar p {
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--text-l2);
+      margin-bottom: 14px;
+    }
+
+    .bg-pain {
+      margin-top: auto;
+      padding: 2px 0 2px 12px;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid var(--st-revise-border);
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--text-l3);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .bg-pain b {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--st-revise-ink);
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .bg-pillar-foot {
+      margin-top: 12px;
+      padding-top: 0;
+      border-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Lightweight Research & References footer strip */
+    .research-strip {
+      padding: 16px 24px;
+      border-left: 3px solid var(--brand-primary);
+      background: var(--surface-1);
+      border-radius: 0 14px 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .research-strip h5 { font-size: 14px; font-weight: 600; color: var(--text-l1); margin-bottom: 3px; }
+    .research-strip p { font-size: 13px; color: var(--text-l3); }
+
+    .ref-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--jade-ink);
+      background: var(--bg-card);
+      border: 1px solid var(--line-medium);
+      border-radius: 9px;
+      padding: 8px 16px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .ref-link-btn:hover { border-color: var(--jade-soft-border); background: var(--jade-soft-bg); }
+
+    .tl-inline-link { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--jade-ink); text-decoration: none; }
+    .tl-inline-link:hover { text-decoration: underline; }
+
+    /* ============================================================
+       SLIDE 03: PROJECT PROGRESS (BORDERLESS ARCHITECTURAL TIMELINE)
+       ============================================================ */
+    .progress-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .progress-track-grid {
+      position: relative;
+      flex: 1;
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+      padding-top: 12px;
+      min-height: 0;
+    }
+
+    .progress-track-grid::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 52px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--line-medium) 0%, var(--brand-primary) 100%);
+      z-index: 0;
+    }
+
+    .milestone-card {
+      position: relative;
+      z-index: 1;
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 22px 22px 24px;
+      border-radius: 16px;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: flex 0.70s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.42s ease, background-color 0.42s ease, opacity 0.48s ease;
+    }
+
+    .milestone-card::-webkit-scrollbar { display: none; }
+
+    .milestone-card:hover {
+      background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+    }
+
+    .milestone-card > div:first-child,
+    .milestone-card .milestone-head .pill,
+    .milestone-card > div > p,
+    .milestone-card .milestone-foot {
+      transform-origin: left top;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+    }
+
+    .milestone-card.is-expanded {
+      flex: 2.35 1 0;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--jade-soft-bg) 42%, var(--bg-body)) 0%, var(--surface-1) 100%);
+      border-color: var(--jade-soft-border);
+    }
+
+    .milestone-card.is-compressed {
+      flex: 0.72 1 0;
+      opacity: 0.56;
+    }
+
+    .milestone-card.is-compressed:hover { opacity: 0.94; }
+    .milestone-card.is-compressed > div:first-child { transform: scale(0.95); }
+    .milestone-card.is-compressed .milestone-head .pill { opacity: 0.45; }
+    .milestone-card.is-compressed > div > p { opacity: 0.55; }
+    .milestone-card.is-compressed .milestone-foot { opacity: 0.60; }
+
+    .milestone-card.is-current {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--brand-primary) 10%, var(--bg-body)) 0%, transparent 100%);
+      border-color: transparent;
+    }
+
+    .milestone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .spine-node {
+      position: relative;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--bg-body);
+      border: 2px solid var(--jade-soft-border);
+      color: var(--jade-ink);
+    }
+
+    .milestone-card.is-current .spine-node {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #0a0c10;
+      animation: pulseRing 2.4s ease-out infinite;
+    }
+
+    .milestone-step-tag {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--jade-ink);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .milestone-card h4 {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--contrast-100);
+      line-height: 28px;
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .milestone-card.is-current h4 { color: var(--jade-ink); }
+
+    .milestone-card p {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--text-l2);
+    }
+
+    .milestone-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .progress-summary-bar {
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--surface-1) 0%, color-mix(in srgb, var(--jade-soft-bg) 42%, var(--surface-1)) 100%);
+      border: 1px solid var(--jade-soft-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .progress-summary-bar h5 { font-size: 15px; font-weight: 600; color: var(--contrast-100); margin-bottom: 3px; }
+    .progress-summary-bar p { font-size: 13.5px; color: var(--text-l2); }
+
+    /* ============================================================
+       SLIDE 03: ASYMMETRIC EDITORIAL THESIS + 5-ROW INDEX
+       ============================================================ */
+    .obj-editorial {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 56px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .obj-thesis {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 8px 0;
+      min-height: 0;
+    }
+
+    .obj-watermark {
+      font-family: var(--font-display);
+      font-size: 120px;
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--line-default);
+      user-select: none;
+      margin-bottom: 12px;
+    }
+
+    .obj-thesis-quote {
+      font-family: var(--font-sans);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      color: var(--contrast-100);
+      margin-bottom: 18px;
+    }
+
+    .obj-metrics {
+      padding: 4px 0 4px 18px;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid var(--brand-primary);
+      margin-bottom: 14px;
+    }
+
+    .obj-metrics-head {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--jade-ink);
+      margin-bottom: 8px;
+    }
+
+    .obj-metrics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .obj-metric-row {
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--text-l2);
+    }
+
+    .obj-metric-row b {
+      color: var(--text-l1);
+      font-weight: 600;
+    }
+
+    .obj-thesis-visual {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-default);
+    }
+
+    .obj-thesis-visual img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    .obj-thesis-visual img:nth-child(3) { animation-delay: 1.2s; }
+    .obj-thesis-visual img:nth-child(5) { animation-delay: 2.4s; }
+
+    .obj-list {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      justify-content: space-between;
+    }
+    .obj-list::-webkit-scrollbar { display: none; }
+
+    .obj-row {
+      display: grid;
+      grid-template-columns: 48px 196px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line-default);
+      border-radius: 12px;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .obj-row:first-child { border-top: 1px solid var(--line-default); }
+    .obj-row:hover { background: var(--surface-1); }
+
+    .obj-row-num {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--jade-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .obj-row-title strong {
+      display: block;
+      font-size: 18.5px;
+      font-weight: 600;
+      color: var(--contrast-100);
+      line-height: 23px;
+    }
+
+    .obj-row-title small {
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      color: var(--text-l3);
+      letter-spacing: 0.02em;
+    }
+
+    .obj-row-desc {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-l2);
+    }
+
+    /* ============================================================
+       SLIDE 04: INTERACTIVE SCROLLABLE PAGE ARCHITECTURE EXPLORER
+       ============================================================ */
+    .arch-explorer {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 36px;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .arch-browser {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      border: 1px solid var(--line-medium);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .arch-browser-bar {
+      height: 36px;
+      flex-shrink: 0;
+      padding: 0 14px;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--line-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-l3);
+    }
+
+    .arch-scroll-viewport {
+      position: relative;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background: var(--bg-body);
+    }
+
+    .arch-scroll-viewport::-webkit-scrollbar { width: 6px; }
+    .arch-scroll-viewport::-webkit-scrollbar-track { background: transparent; }
+    .arch-scroll-viewport::-webkit-scrollbar-thumb { background: var(--line-medium); border-radius: 999px; }
+
+    .arch-page-canvas {
+      position: relative;
+      width: 100%;
+    }
+
+    .arch-page-canvas img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive hotspot bands mapped to exact V8 sections (outline only) */
+    .arch-zone {
+      position: absolute;
+      left: 0;
+      right: 0;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: transparent;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .arch-zone:hover,
+    .arch-zone.is-active {
+      border-color: var(--brand-primary);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-primary) 45%, transparent);
+    }
+
+    /* Right side compact 8-module navigator */
+    .arch-nav-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .arch-nav-col::-webkit-scrollbar { display: none; }
+
+    .arch-nav-row {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 5px 14px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--line-default);
+      border-left: 3px solid transparent;
+      border-radius: 0 10px 10px 0;
+      transition: background-color 0.24s ease, border-left-color 0.24s ease;
+    }
+
+    .arch-nav-row:first-child { border-top: 1px solid var(--line-default); }
+
+    .arch-nav-row:hover,
+    .arch-nav-row.is-active {
+      background: var(--surface-1);
+      border-left-color: var(--brand-primary);
+    }
+
+    .arch-nav-num {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-l3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-nav-row.is-active .arch-nav-num,
+    .arch-nav-row:hover .arch-nav-num { color: var(--jade-ink); }
+
+    .arch-nav-row h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--contrast-100);
+      line-height: 20px;
+    }
+
+    .arch-nav-row p {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-l2);
+    }
+
+    /* ============================================================
+       SLIDE 05: CINEMATIC LIVE PROTOTYPE WALKTHROUGH
+       ============================================================ */
+    .walkthrough-cinema {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.24fr 0.76fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .cinema-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cinema-browser {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line-medium);
+      box-shadow: var(--shadow-float);
+      background: var(--bg-card);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cinema-browser:hover { transform: translateY(-4px); }
+
+    .cinema-browser-bar {
+      height: 34px;
+      padding: 0 14px;
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--line-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-l3);
+    }
+
+    .browser-dots { display: flex; gap: 6px; }
+    .browser-dots i { width: 9px; height: 9px; border-radius: 999px; background: var(--line-medium); display: block; }
+    .browser-dots i:first-child { background: var(--brand-primary); }
+
+    .cinema-browser img {
+      width: 100%;
+      height: clamp(320px, 49vh, 520px);
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .cinema-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cinema-beacon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-l2);
+    }
+
+    .beacon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+
+    .wt-agenda {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .wt-agenda-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wt-agenda-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line-default);
+    }
+
+    .wt-agenda-item:first-child { border-top: 1px solid var(--line-default); }
+
+    .wt-agenda-item span {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--jade-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wt-agenda-item strong {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--contrast-100);
+      line-height: 26px;
+    }
+
+    /* ============================================================
+       SLIDE 06: 2x2 CROSSHAIR GALLERY (NO NESTED BOXES!)
+       ============================================================ */
+    .crosshair-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      row-gap: 10px;
+      min-height: 0;
+    }
+
+    .quad {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: center;
+      padding: 14px 28px 18px;
+      min-height: 0;
+      transition: background-color 0.22s ease;
+    }
+
+    .quad:nth-child(1) { border-right: 1px solid var(--line-default); border-bottom: 1px solid var(--line-default); padding-left: 4px; }
+    .quad:nth-child(2) { border-bottom: 1px solid var(--line-default); padding-right: 4px; }
+    .quad:nth-child(3) { border-right: 1px solid var(--line-default); padding-left: 4px; padding-top: 16px; }
+    .quad:nth-child(4) { padding-right: 4px; padding-top: 16px; }
+
+    .quad:hover { background: var(--surface-1); }
+
+    .quad-copy {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .quad-copy .kicker { margin-bottom: 4px; }
+
+    .quad-copy h3 {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--contrast-100);
+      margin: 2px 0 8px;
+      letter-spacing: -0.025em;
+    }
+
+    .quad-copy p {
+      font-size: 13.5px;
+      line-height: 19px;
+      color: var(--text-l2);
+      margin-bottom: 10px;
+    }
+
+    .ba-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 2px 0 2px 12px;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid var(--jade-soft-border);
+      font-size: 12px;
+      line-height: 17px;
+    }
+
+    .ba-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      color: var(--text-l3);
+    }
+
+    .ba-row--after { color: var(--text-l1); }
+
+    .ba-tag {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      color: var(--text-l3);
+      flex-shrink: 0;
+    }
+
+    .ba-row--after .ba-tag {
+      background: var(--jade-soft-bg);
+      color: var(--jade-ink);
+    }
+
+    .quad-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .quad-visual img.ui-thumb {
+      width: 100%;
+      max-height: clamp(145px, 22vh, 225px);
+      object-fit: cover;
+      object-position: top;
+      border-radius: 12px;
+      border: 1px solid var(--line-medium);
+      box-shadow: var(--shadow-card);
+    }
+
+    .eco-compact-box { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .eco-compact-bar {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--line-default); font-size: 12px;
+    }
+    .eco-tab { padding: 4px 10px; border-radius: 999px; color: var(--text-l2); font-weight: 500; }
+    .eco-tab.is-active { background: var(--jade-soft-bg); color: var(--jade-ink); }
+    .eco-compact-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .eco-compact-tile {
+      padding: 14px 10px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--line-medium);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px;
+    }
+    .eco-compact-tile img { height: 18px; width: auto; }
+    .eco-compact-tile span { font-size: 12px; color: var(--text-l3); }
+
+    .dual-theme-assets { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .theme-swatch {
+      border-radius: 14px; padding: 14px 10px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 1px solid var(--line-default); min-width: 0;
+    }
+    .theme-swatch--light { background: #f7f9f8; color: rgba(0, 0, 0, 0.55); border-color: rgba(0, 0, 0, 0.08); }
+    .theme-swatch--dark { background: #151a22; color: rgba(255, 255, 255, 0.60); border-color: rgba(255, 255, 255, 0.12); }
+    .theme-swatch-imgs { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .theme-swatch-imgs img { width: 46px; height: 46px; object-fit: contain; display: block; }
+    .theme-swatch span { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .por-hero-stat {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--surface-1);
+      border: 1px solid var(--line-default);
+    }
+
+    .por-hero-top { display: flex; align-items: baseline; justify-content: space-between; }
+    .por-hero-top span { font-size: 13px; color: var(--text-l3); }
+    .por-hero-top strong { font-size: 44px; letter-spacing: -0.03em; }
+    .por-hero-sub { display: flex; align-items: baseline; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line-default); font-size: 13px; color: var(--text-l2); }
+    .por-hero-sub b { font-size: 18px; color: var(--contrast-100); font-variant-numeric: tabular-nums; }
+    .data-example-note { font-size: 11px; color: var(--text-l3); text-align: right; }
+
+    /* ============================================================
+       SLIDE 07: EDITORIAL TYPOGRAPHIC QUADRANTS + WIREFRAME COLUMN
+       ============================================================ */
+    .flex-editorial {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 56px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .flex-quads {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .flex-quads::-webkit-scrollbar { display: none; }
+
+    .flex-pillar {
+      border: 0;
+      border-bottom: 1px solid var(--line-default);
+      border-left: 3px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      padding: 20px 18px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      transition: border-left-color 0.42s ease, background-color 0.42s ease, opacity 0.48s ease;
+    }
+
+    .flex-pillar:first-child { border-top: 1px solid var(--line-default); }
+
+    .flex-pillar:hover {
+      border-left-color: var(--jade-soft-border);
+      background: color-mix(in srgb, var(--surface-1) 65%, transparent);
+    }
+
+    .flex-pillar > div:first-child {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      column-gap: 16px;
+      align-items: center;
+    }
+
+    .flex-pillar-num {
+      grid-row: 1 / 3;
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--jade-ink);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flex-pillar h3 {
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--contrast-100);
+      margin-bottom: 3px;
+      letter-spacing: -0.015em;
+    }
+
+    .flex-pillar p {
+      font-size: 14.5px;
+      line-height: 21px;
+      color: var(--text-l2);
+    }
+
+    .wireframe-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-left: 44px;
+      border-left: 1px solid var(--line-default);
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .wireframe-col::-webkit-scrollbar { display: none; }
+
+    .slot-stack { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; margin: 12px 0 14px; }
+    .slot-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-radius: 12px; background: var(--surface-1); border: 1px solid var(--line-default); font-size: 14px;
+    }
+    .slot-row strong { color: var(--text-l1); font-weight: 500; }
+    .slot-row span { font-size: 12px; color: var(--text-l3); }
+    .slot-row--insert { border: 1.5px dashed var(--brand-primary); background: var(--jade-soft-bg); }
+    .slot-row--insert strong { color: var(--jade-ink); }
+
+    .scope-note {
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--text-l3);
+      padding-top: 12px;
+      border-top: 1px solid var(--line-default);
+    }
+
+    /* ============================================================
+       SLIDE 08: EXECUTIVE DECISION MATRIX (CLEAN HAIRLINE TABLE)
+       ============================================================ */
+    .align-matrix {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 0 44px;
+      min-height: 0;
+    }
+
+    .align-scope-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-default);
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--text-l3);
+    }
+
+    .align-item {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 16px;
+      align-items: start;
+      padding: 20px 14px;
+      border-bottom: 1px solid var(--line-default);
+      border-left: 3px solid transparent;
+      border-radius: 0 12px 12px 0;
+      transition: background-color 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    .align-item:nth-child(1), .align-item:nth-child(2) { border-top: 1px solid var(--line-default); }
+    .align-item:hover { background: var(--surface-1); }
+
+    .align-item[data-status='agreed'] { border-left-color: var(--brand-primary); }
+    .align-item[data-status='revise'] { border-left-color: var(--st-revise-ink); }
+    .align-item[data-status='evaluate'] { border-left-color: var(--st-eval-ink); }
+
+    .align-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-l3);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.2s ease;
+    }
+
+    .align-item[data-status='agreed'] .align-num { color: var(--jade-ink); }
+    .align-item[data-status='revise'] .align-num { color: var(--st-revise-ink); }
+    .align-item[data-status='evaluate'] .align-num { color: var(--st-eval-ink); }
+
+    .align-item h3 { font-size: 19px; font-weight: 600; color: var(--contrast-100); margin-bottom: 6px; }
+    .align-line { font-size: 13.5px; line-height: 20px; color: var(--text-l2); }
+    .align-line b { color: var(--text-l1); font-weight: 500; }
+    .align-line--ask b { color: var(--jade-ink); }
+
+    .align-note-preview {
+      margin-top: 6px; font-size: 12px; color: var(--text-l2); background: var(--surface-2);
+      padding: 3px 8px; border-radius: 6px; display: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .align-note-preview.has-note { display: inline-block; }
+
+    .align-status {
+      font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 999px;
+      background: var(--surface-2); color: var(--text-l2); border: 1px solid var(--line-default);
+      white-space: nowrap; cursor: pointer; transition: all 0.18s ease;
+    }
+    .align-item[data-status='agreed'] .align-status { background: var(--jade-soft-bg); color: var(--jade-ink); border-color: var(--jade-soft-border); }
+    .align-item[data-status='revise'] .align-status { background: var(--st-revise-bg); color: var(--st-revise-ink); border-color: var(--st-revise-border); }
+    .align-item[data-status='evaluate'] .align-status { background: var(--st-eval-bg); color: var(--st-eval-ink); border-color: var(--st-eval-border); }
+
+    .status-selector { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .status-opt {
+      height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-medium);
+      background: var(--surface-1); color: var(--text-l2); font-family: var(--font-sans); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.16s ease;
+    }
+    .status-opt:hover { border-color: var(--line-heavy); color: var(--text-l1); }
+    .status-opt.is-selected[data-st='pending'] { background: var(--surface-2); border-color: var(--line-heavy); color: var(--text-l1); }
+    .status-opt.is-selected[data-st='agreed'] { background: var(--jade-soft-bg); border-color: var(--jade-soft-border); color: var(--jade-ink); }
+    .status-opt.is-selected[data-st='revise'] { background: var(--st-revise-bg); border-color: var(--st-revise-border); color: var(--st-revise-ink); }
+    .status-opt.is-selected[data-st='evaluate'] { background: var(--st-eval-bg); border-color: var(--st-eval-border); color: var(--st-eval-ink); }
+
+    /* ============================================================
+       SLIDE 09: HORIZONTAL KEYNOTE TIMELINE + GRAND Q&A FINALE
+       ============================================================ */
+    .next-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .horiz-timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      flex: 1;
+      padding-top: 12px;
+    }
+
+    .horiz-track {
+      position: absolute;
+      top: 32px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--brand-primary) 0%, var(--line-medium) 40%, var(--line-default) 100%);
+      z-index: 0;
+    }
+
+    .h-step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .h-node-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--bg-body);
+      padding-right: 14px;
+      width: max-content;
+    }
+
+    .h-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--bg-body);
+      border: 2px solid var(--line-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-l2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .h-step.is-first .h-dot {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #0a0c10;
+      animation: pulseRing 2.4s ease-out infinite;
+    }
+
+    .h-step h3 {
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
+      color: var(--contrast-100);
+      margin-bottom: 14px;
+      letter-spacing: -0.015em;
+    }
+
+    .road-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-l3);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .h-step .road-task {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--text-l2);
+      margin-bottom: 18px;
+    }
+
+    .h-output {
+      padding: 4px 0 4px 14px;
+      border-left: 3px solid var(--brand-primary);
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .h-output strong { font-size: 15px; font-weight: 600; color: var(--contrast-100); display: block; line-height: 21px; }
+
+    .h-owner {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-default);
+      font-size: 13px;
+      color: var(--text-l3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .h-owner b { color: var(--text-l1); font-weight: 500; }
+
+    .qa-finale {
+      padding: 26px 34px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--surface-1) 0%, color-mix(in srgb, var(--jade-soft-bg) 45%, var(--surface-1)) 100%);
+      border: 1px solid var(--jade-soft-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .qa-finale h4 { font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--contrast-100); margin-bottom: 4px; }
+    .qa-finale p { font-size: 15px; color: var(--text-l2); }
+    .closing-actions { display: flex; align-items: center; gap: 12px; }
+
+    /* ============================================================
+       IN-PAGE EXPANDABLE DETAILS (Smart-Animate Style Smooth Morph)
+       ============================================================ */
+    .inline-detail {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 1px dashed transparent;
+      pointer-events: none;
+      transition: grid-template-rows 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease, margin-top 0.64s cubic-bezier(0.22, 1, 0.36, 1), padding-top 0.64s cubic-bezier(0.22, 1, 0.36, 1), border-top-color 0.42s ease;
+    }
+
+    .inline-detail-inner {
+      overflow: hidden;
+      min-height: 0;
+      transform: translateY(-8px);
+      transition: transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .is-expanded > .inline-detail,
+    .is-expanded > div > .inline-detail {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top-color: var(--line-medium);
+      pointer-events: auto;
+      transition: grid-template-rows 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease 0.14s, margin-top 0.64s cubic-bezier(0.22, 1, 0.36, 1), padding-top 0.64s cubic-bezier(0.22, 1, 0.36, 1), border-top-color 0.48s ease;
+    }
+
+    .is-expanded > .inline-detail > .inline-detail-inner,
+    .is-expanded > div > .inline-detail > .inline-detail-inner {
+      transform: translateY(0);
+    }
+
+    .inline-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .inline-detail-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--jade-ink);
+    }
+
+    .inline-detail-desc {
+      font-size: 13.5px;
+      line-height: 21px;
+      color: var(--text-l1);
+      margin-bottom: 10px;
+    }
+
+    .inline-detail-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inline-detail-points li {
+      display: grid;
+      grid-template-columns: 12px 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--text-l2);
+    }
+
+    .inline-detail-points li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--brand-primary);
+      margin-top: 7px;
+      justify-self: center;
+    }
+
+    /* Slide 04 vertical accordion (zero padding/border jump) */
+    .obj-row {
+      border: 1px solid transparent;
+      border-bottom-color: var(--line-default);
+      transition: background-color 0.44s ease, border-color 0.44s ease, opacity 0.48s ease, border-radius 0.44s ease;
+    }
+    .obj-row .inline-detail { grid-column: 1 / -1; }
+    .obj-row.is-expanded {
+      background: var(--bg-card);
+      border-color: var(--jade-soft-border);
+      border-radius: 14px;
+    }
+    .obj-row.is-expanded .inline-detail { margin-top: 10px; padding-top: 10px; }
+    .obj-row.is-compressed { opacity: 0.56; }
+    .obj-row.is-compressed:hover { opacity: 0.94; }
+
+    /* Slide 05 right-rail vertical accordion (zero padding/border jump) */
+    .arch-nav-row {
+      border: 1px solid transparent;
+      border-bottom-color: var(--line-default);
+      transition: background-color 0.44s ease, border-color 0.44s ease, opacity 0.48s ease, border-radius 0.44s ease;
+    }
+    .arch-nav-row .inline-detail { grid-column: 1 / -1; }
+    .arch-nav-row.is-expanded {
+      background: var(--bg-card);
+      border-color: var(--jade-soft-border);
+      border-radius: 12px;
+    }
+    .arch-nav-row.is-expanded .inline-detail { margin-top: 6px; padding-top: 6px; }
+    .arch-nav-row.is-expanded .inline-detail-head { margin-bottom: 4px; }
+    .arch-nav-row.is-expanded .inline-detail-desc { font-size: 12.5px; line-height: 18px; margin-bottom: 5px; }
+    .arch-nav-row.is-expanded .inline-detail-points { gap: 4px; }
+    .arch-nav-row.is-expanded .inline-detail-points li { font-size: 12px; line-height: 16.5px; }
+    .arch-nav-row.is-compressed { opacity: 0.56; }
+    .arch-nav-row.is-compressed:hover { opacity: 0.94; }
+
+    /* Slide 08 clean vertical accordion (borderless editorial) */
+    .flex-pillar.is-expanded {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--jade-soft-bg) 42%, transparent) 0%, transparent 100%);
+      border-left-color: var(--brand-primary);
+    }
+    .flex-pillar.is-expanded .inline-detail { margin-top: 12px; padding-top: 12px; }
+    .flex-pillar.is-compressed { opacity: 0.50; }
+    .flex-pillar.is-compressed:hover { opacity: 0.94; }
+
+    .wireframe-col .slot-stack,
+    .wireframe-col .slot-row {
+      transition: gap 0.64s cubic-bezier(0.22, 1, 0.36, 1), padding 0.64s cubic-bezier(0.22, 1, 0.36, 1), margin 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wireframe-col.is-expanded .slot-stack { gap: 6px; margin: 8px 0 10px; }
+    .wireframe-col.is-expanded .slot-row { padding: 8px 12px; font-size: 12.5px; }
+    .wireframe-col.is-expanded .inline-detail { margin-top: 6px; margin-bottom: 8px; padding-top: 10px; }
+
+    /* ============================================================
+       FOCUS SPOTLIGHT MODAL
+       ============================================================ */
+    .focus-backdrop {
+      position: absolute; inset: 0; z-index: 60;
+      background: var(--bg-dimlayer); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 56px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s;
+    }
+
+    .focus-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .focus-dialog {
+      width: min(980px, 88vw); max-height: 86vh; overflow-y: auto;
+      background: var(--surface-floating); border: 1px solid var(--jade-soft-border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-float);
+      padding: 36px 40px 32px;
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; gap: 22px;
+    }
+
+    .focus-backdrop.is-open .focus-dialog { transform: translateY(0) scale(1); }
+    .focus-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .focus-badges { display: flex; align-items: center; gap: 10px; }
+    .focus-index {
+      font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--jade-ink);
+      padding: 4px 10px; border-radius: 8px; background: var(--jade-soft-bg); font-variant-numeric: tabular-nums;
+    }
+
+    .focus-body-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; }
+    .focus-body-grid.no-media { grid-template-columns: 1fr; }
+    .focus-title { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.18; color: var(--contrast-100); margin-bottom: 8px; letter-spacing: -0.015em; }
+    .focus-subtitle { font-size: 17px; font-weight: 500; color: var(--jade-ink); margin-bottom: 16px; }
+    .focus-desc { font-size: 18px; line-height: 30px; color: var(--text-l1); margin-bottom: 18px; }
+    .focus-points { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .focus-points li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; font-size: 16px; line-height: 26px; color: var(--text-l2); }
+    .focus-points li::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: var(--brand-primary); margin-top: 9px; justify-self: center; }
+
+    .focus-media {
+      width: 240px; padding: 20px; border-radius: 18px; background: var(--surface-1); border: 1px solid var(--line-default);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+    }
+    .focus-media img { max-width: 100%; max-height: 160px; object-fit: contain; border-radius: 10px; }
+    .focus-media small { font-size: 12px; color: var(--text-l3); }
+
+    /* Before / After Real Screenshot Comparison Mode (Slide 07) */
+    .focus-dialog.is-compare {
+      width: min(1240px, 92vw);
+      max-height: 90vh;
+      padding: 26px 32px 22px;
+      gap: 16px;
+    }
+    .focus-dialog.is-compare .focus-title { font-size: 26px; margin-bottom: 4px; }
+    .focus-dialog.is-compare .focus-subtitle { display: none; }
+    .focus-dialog.is-compare .focus-desc { font-size: 15px; line-height: 22px; margin-bottom: 10px; color: var(--text-l2); }
+    .focus-dialog.is-compare .focus-points { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+    .focus-dialog.is-compare .focus-points li { font-size: 14px; line-height: 21px; }
+    .focus-dialog.is-compare .focus-points li::before { margin-top: 7px; }
+
+    .focus-compare-grid {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .focus-compare-grid.is-visible { display: grid; }
+    .focus-compare-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-1);
+      border: 1px solid var(--line-medium);
+      min-width: 0;
+    }
+    .focus-compare-pane--after {
+      border-color: var(--jade-soft-border);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--jade-soft-bg) 35%, var(--surface-1)) 0%, var(--surface-1) 100%);
+    }
+    .focus-compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .focus-compare-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--surface-2);
+      color: var(--text-l2);
+      flex-shrink: 0;
+    }
+    .focus-compare-pane--after .focus-compare-badge {
+      background: var(--jade-soft-bg);
+      color: var(--jade-ink);
+    }
+    .focus-compare-label {
+      font-size: 13px;
+      color: var(--text-l2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .focus-compare-pane--after .focus-compare-label { color: var(--text-l1); font-weight: 500; }
+    .focus-compare-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-default);
+      background: #0d1014;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .focus-compare-pane--after .focus-compare-frame {
+      background: var(--bg-body);
+      border-color: var(--jade-soft-border);
+    }
+    .focus-compare-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .focus-note-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-default); display: none; flex-direction: column; gap: 8px; }
+    .focus-note-box.is-visible { display: flex; }
+    .focus-note-box label { font-size: 13px; font-weight: 500; color: var(--text-l2); }
+    .focus-note-input {
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line-medium);
+      background: var(--surface-1); color: var(--text-l1); font-family: var(--font-sans); font-size: 14px; line-height: 20px; resize: none;
+    }
+    .focus-note-input:focus { outline: 2px solid var(--brand-primary); border-color: transparent; }
+
+    .focus-footer { padding-top: 18px; border-top: 1px solid var(--line-default); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .focus-nav { display: flex; align-items: center; gap: 10px; }
+    .focus-counter { font-size: 13px; font-weight: 500; color: var(--text-l3); font-variant-numeric: tabular-nums; min-width: 54px; text-align: center; }
+
+    .link-toast {
+      position: absolute; bottom: 68px; left: 50%; transform: translateX(-50%) translateY(8px);
+      padding: 8px 16px; border-radius: 10px; background: var(--surface-floating); border: 1px solid var(--line-medium);
+      box-shadow: var(--shadow-card); font-size: 13px; color: var(--text-l1); z-index: 80; opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    }
+    .link-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Overview Modal */
+    .overview-overlay {
+      position: fixed; inset: 0; background: rgba(10, 12, 16, 0.78); backdrop-filter: blur(12px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 36px;
+    }
+    .overview-overlay.is-open { display: flex; }
+    .overview-panel { width: min(1040px, 100%); max-height: 88vh; overflow-y: auto; background: var(--bg-body); border: 1px solid var(--line-medium); border-radius: 22px; padding: 28px 32px; box-shadow: var(--shadow-float); }
+    .overview-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .overview-head h3 { font-family: var(--font-display); font-size: 22px; color: var(--contrast-100); }
+    .overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .overview-item { padding: 18px; border-radius: 14px; background: var(--surface-1); border: 1px solid var(--line-default); text-align: left; cursor: pointer; transition: all 0.18s ease; }
+    .overview-item:hover { border-color: var(--line-heavy); transform: translateY(-2px); }
+    .overview-item.is-active { border-color: var(--brand-primary); background: var(--jade-soft-bg); }
+    .overview-item small { display: block; font-size: 11px; font-weight: 600; color: var(--jade-ink); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .overview-item strong { display: block; font-size: 15px; color: var(--text-l1); margin-bottom: 4px; }
+    .overview-item span { font-size: 13px; color: var(--text-l3); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media print {
+      @page { size: 1440px 810px landscape; margin: 0; }
+      html, body { overflow: visible !important; height: auto !important; background: var(--bg-body) !important; }
+      .deck-viewport { display: block !important; height: auto !important; overflow: visible !important; background: none !important; }
+      .deck-stage { transform: none !important; width: 1440px !important; height: auto !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; }
+      .stage-header, .stage-footer, .progress-track, .overview-overlay, .focus-backdrop, .link-toast { display: none !important; }
+      .slide { position: relative !important; width: 1440px !important; height: 810px !important; opacity: 1 !important; visibility: visible !important; page-break-after: always; break-after: page; }
+      .slide [data-anim], .slide [data-anim-line] { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="deck-stage" id="deckStage">
+      <div class="stage-ambient"></div>
+
+      <!-- Persistent Header Chrome -->
+      <header class="stage-header">
+        <div class="brand-lockup">
+          <img class="img-light" src="./assets/woo-x-logo-light.svg" alt="WOO X" />
+          <img class="img-dark" src="./assets/woo-x-logo.svg" alt="WOO X" />
+          <span class="brand-divider"></span>
+          <span class="brand-tag">Homepage Revamp · 新版WOOX官网</span>
+        </div>
+
+        <div class="stage-controls">
+          <a class="ctrl-btn" href="http://localhost:3000/v8" data-v8-link target="_blank" rel="noopener noreferrer" title="打开新版WOOX官网在线原型">
+            <span>新版WOOX官网</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <button class="ctrl-btn" id="btnOverview" type="button" title="目录总览 (G)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>目录</span>
+          </button>
+          <button class="ctrl-btn ctrl-btn--icon" id="btnTheme" type="button" title="切换浅色 / 深色主题 (T)" aria-label="Switch theme">
+            <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+          <button class="ctrl-btn ctrl-btn--icon" id="btnFullscreen" type="button" title="全屏演示 (F)" aria-label="Fullscreen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 9 Distinct Keynote Slides -->
+      <main class="slides-root" id="slidesRoot">
+
+        <!-- =======================================================
+             SLIDE 01: CINEMATIC COVER
+             ======================================================= -->
+        <section class="slide is-active" data-title="01. Cover" data-cn="首页改版设计方案宣讲" data-interactive="false">
+          <div class="cover-grid">
+            <div class="cover-copy">
+              <div class="cover-accent-bar" data-anim style="--d:0"></div>
+              <div data-script-id="opening">
+                <div class="kicker" data-anim style="--d:1"><span class="kicker-dot"></span>新版WOOX官网 · DESIGN PROPOSAL</div>
+                <h1 data-anim style="--d:2">WOO X<br/>Homepage<br/>Revamp</h1>
+                <p class="cover-cn" data-anim style="--d:3">首页改版设计方案宣讲</p>
+              </div>
+              <p class="cover-desc" data-script-id="cover-main" data-anim style="--d:4">本次首页改版围绕<span class="hl">品牌表达</span>、<span class="hl">产品认知</span>、<span class="hl">数据透明</span>及<span class="hl">业务扩展</span>展开，面向产品团队同步设计方案与关键决策，建立共识并明确后续推进事项。</p>
+
+              <div style="display:flex; align-items:center; gap:16px;" data-anim style="--d:5">
+                <button class="ctrl-btn ctrl-btn--primary" type="button" onclick="goToSlide(1)" style="height:44px; padding:0 24px; font-size:15px;">
+                  <span>开始宣讲</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cover-visual" data-anim style="--d:3">
+              <div class="cover-glow"></div>
+              <div class="cover-desktop-frame">
+                <img class="img-light" src="./assets/v8-homepage-preview-light.png" alt="新版WOOX官网实际效果（浅色）" />
+                <img class="img-dark" src="./assets/v8-homepage-preview-dark.png" alt="新版WOOX官网实际效果（深色）" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 02: PROJECT BACKGROUND (Editorial Rows + Vertical Spine)
+             ======================================================= -->
+        <!-- =======================================================
+             SLIDE 02: PROJECT BACKGROUND (3-Column Editorial Pillars)
+             ======================================================= -->
+        <section class="slide" data-title="02. Project Background" data-cn="项目背景">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>02 · PROJECT BACKGROUND</div>
+              <h2 class="slide-title">Project Background<span class="cn">项目背景</span></h2>
+            </div>
+            <p class="slide-subtitle">品牌升级、生态拓展、体系沉淀与 AI 提效共同推动本次改版落地。</p>
+          </div>
+
+          <div class="bg-full-layout">
+            <div class="bg-pillars" data-inline-group="bg">
+              <article class="bg-pillar is-clickable" data-focus-id="bg-1" data-anim style="--d:1" tabindex="0" role="button">
+                <div>
+                  <div class="bg-pillar-top">
+                    <span class="gradient-num bg-row-num">01</span>
+                    <span class="pill">品牌升级</span>
+                  </div>
+                  <h3>品牌演进</h3>
+                  <p>建立统一、专业且贴近<span class="hl">真实产品体验</span>的品牌表达。</p>
+                  <div class="bg-pain">
+                    <b>旧版官网痛点</b>
+                    <span>视觉偏促销与概念插画，与真实交易体验割裂。</span>
+                  </div>
+                </div>
+                <div class="bg-pillar-foot">
+                  <span style="font-size:12.5px; color:var(--text-l3);">品牌心智 · 真实产品表达</span>
+                </div>
+              </article>
+
+              <article class="bg-pillar is-clickable" data-focus-id="bg-2" data-anim style="--d:2" tabindex="0" role="button">
+                <div>
+                  <div class="bg-pillar-top">
+                    <span class="gradient-num bg-row-num">02</span>
+                    <span class="pill">生态分发</span>
+                  </div>
+                  <h3>业务演进</h3>
+                  <p>承接 <span class="hl">WOO X Pro</span> 与 <span class="hl">WOO X EU</span> 的介绍与分发。</p>
+                  <div class="bg-pain">
+                    <b>旧版官网痛点</b>
+                    <span>缺乏清晰分发入口，生态业务认知分散。</span>
+                  </div>
+                </div>
+                <div class="bg-pillar-foot">
+                  <span style="font-size:12.5px; color:var(--text-l3);">生态协同 · 精准引流</span>
+                </div>
+              </article>
+
+              <article class="bg-pillar is-clickable" data-focus-id="bg-3" data-anim style="--d:3" tabindex="0" role="button">
+                <div>
+                  <div class="bg-pillar-top">
+                    <span class="gradient-num bg-row-num">03</span>
+                    <span class="pill">体系沉淀</span>
+                  </div>
+                  <h3>长期建设</h3>
+                  <p>建立可持续演进的设计体系与<span class="hl">新版组件沉淀</span>。</p>
+                  <div class="bg-pain">
+                    <b>旧版官网痛点</b>
+                    <span>缺乏统一组件与跨主题规范，扩展维护受限。</span>
+                  </div>
+                </div>
+                <div class="bg-pillar-foot">
+                  <a class="tl-inline-link" href="http://localhost:3000/v8/components" data-figma-link="componentComparison" target="_blank" rel="noopener noreferrer">查看新版组件提取与对比 ↗</a>
+                </div>
+              </article>
+
+              <article class="bg-pillar is-clickable" data-focus-id="bg-4" data-anim style="--d:4" tabindex="0" role="button">
+                <div>
+                  <div class="bg-pillar-top">
+                    <span class="gradient-num bg-row-num">04</span>
+                    <span class="pill">AI 工作流</span>
+                  </div>
+                  <h3>AI 赋能交付</h3>
+                  <p>依托设计部 <span class="hl">AI 工作流</span>直接产出<span class="hl">近成品级前端与 RWD</span>，大幅降低落地门槛。</p>
+                  <div class="bg-pain">
+                    <b>旧版官网痛点</b>
+                    <span>传统改版产研还原成本高、排期长，制约官网快速迭代。</span>
+                  </div>
+                </div>
+                <div class="bg-pillar-foot">
+                  <span style="font-size:12.5px; color:var(--text-l3);">Vibe Coding · 提效落地</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 03: PROJECT PROGRESS (Horizontal Milestone Track)
+             ======================================================= -->
+        <section class="slide" data-title="03. Project Progress" data-cn="项目进度">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>03 · PROJECT PROGRESS</div>
+              <h2 class="slide-title">Project Progress<span class="cn">项目进度</span></h2>
+            </div>
+            <p class="slide-subtitle">已完成多轮方案收敛、接近成品级前端原型实现及设计内审，现进入产品共识阶段。</p>
+          </div>
+
+          <div class="progress-layout">
+            <div class="progress-track-grid" data-inline-group="tl">
+              <article class="milestone-card is-clickable" data-focus-id="tl-0" data-anim style="--d:1" tabindex="0" role="button">
+                <div>
+                  <div class="milestone-head">
+                    <div class="spine-node">✓</div>
+                    <span class="pill">已完成</span>
+                  </div>
+                  <span class="milestone-step-tag">STAGE 01</span>
+                  <h4>前期研究与竞品分析</h4>
+                  <p>梳理头部交易所首页叙事与品牌资产，沉淀改版参考依据。</p>
+                </div>
+                <div class="milestone-foot">
+                  <a class="tl-inline-link" href="https://www.figma.com/design/0X3beCbfmaKJdIKKuFd6Qf/WOO-X-New?node-id=198-879&t=As7o59yDvGNfUFOO-11" data-figma-link="researchDoc" target="_blank" rel="noopener noreferrer">查看 Figma 研究文档 ↗</a>
+                </div>
+              </article>
+
+              <article class="milestone-card is-clickable" data-focus-id="tl-1" data-anim style="--d:2" tabindex="0" role="button">
+                <div>
+                  <div class="milestone-head">
+                    <div class="spine-node">✓</div>
+                    <span class="pill">已完成</span>
+                  </div>
+                  <span class="milestone-step-tag">STAGE 02</span>
+                  <h4>多方向设计探索与筛选</h4>
+                  <p>结合研究借助 AI 快速发散探索，由设计师深度把控审美与细节，避免「AI 味」影响平台信任感。</p>
+                </div>
+                <div class="milestone-foot">
+                  <a class="tl-inline-link" href="http://localhost:3000/" data-figma-link="designExplorations" target="_blank" rel="noopener noreferrer">查看历史方案 ↗</a>
+                </div>
+              </article>
+
+              <article class="milestone-card is-clickable" data-focus-id="tl-2" data-anim style="--d:3" tabindex="0" role="button">
+                <div>
+                  <div class="milestone-head">
+                    <div class="spine-node">✓</div>
+                    <span class="pill">已完成</span>
+                  </div>
+                  <span class="milestone-step-tag">STAGE 03</span>
+                  <h4>新版WOOX官网接近成品级前端原型</h4>
+                  <p>依托设计部 AI 工作流（Vibe Coding）快速迭代并直接产出接近可上线的前端代码与多端适配。</p>
+                </div>
+                <div class="milestone-foot">
+                  <a class="tl-inline-link" href="http://localhost:3000/v8" data-v8-link target="_blank" rel="noopener noreferrer">直接预览新版WOOX官网原型 ↗</a>
+                </div>
+              </article>
+
+              <article class="milestone-card is-clickable" data-focus-id="tl-3" data-anim style="--d:4" tabindex="0" role="button">
+                <div>
+                  <div class="milestone-head">
+                    <div class="spine-node">✓</div>
+                    <span class="pill">已通过</span>
+                  </div>
+                  <span class="milestone-step-tag">STAGE 04</span>
+                  <h4>设计团队内部评审</h4>
+                  <p>完成组件规范、双主题、3D 资产与排版体系的一致性收敛。</p>
+                </div>
+                <div class="milestone-foot">
+                  <span style="color:var(--text-l3);">内审收敛</span>
+                </div>
+              </article>
+
+              <article class="milestone-card is-current is-clickable" data-focus-id="tl-4" data-anim style="--d:5" tabindex="0" role="button">
+                <div>
+                  <div class="milestone-head">
+                    <div class="spine-node">●</div>
+                    <span class="pill pill--jade">当前阶段</span>
+                  </div>
+                  <span class="milestone-step-tag">STAGE 05 · NOW</span>
+                  <h4>产品团队共识阶段</h4>
+                  <p>对齐首页定位、生态分发、模块顺序与首期联调范围。</p>
+                </div>
+                <div class="milestone-foot">
+                  <span style="color:var(--jade-ink); font-weight:600;">本次评审重点</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 03: DESIGN OBJECTIVES & STRATEGY (Editorial Thesis + 5-Row Index)
+             ======================================================= -->
+        <section class="slide" data-title="04. Objectives & Strategy" data-cn="设计目标与策略">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>04 · DESIGN OBJECTIVES &amp; STRATEGY</div>
+              <h2 class="slide-title">Design Objectives &amp; Strategy<span class="cn">设计目标与策略</span></h2>
+            </div>
+            <p class="slide-subtitle">以品牌与产品认知为核心，兼顾转化、信任，并以 AI 工作流加速落地。</p>
+          </div>
+
+          <div class="obj-editorial">
+            <div class="obj-thesis" data-anim style="--d:1">
+              <div>
+                <div class="obj-watermark">04</div>
+                <p class="obj-thesis-quote">
+                  以<span class="hl">品牌与产品认知</span>为核心，<br/>
+                  兼顾转化、信任，并以 <span class="hl">AI 工作流加速落地</span>。
+                </p>
+
+                <div class="obj-metrics" data-script-id="obj-metrics">
+                  <div class="obj-metrics-head">Success Metrics · 预期关注指标</div>
+                  <div class="obj-metrics-list">
+                    <div class="obj-metric-row"><b>转化效率：</b>首屏注册入口点击率 &amp; 注册转化率</div>
+                    <div class="obj-metric-row"><b>生态分发：</b>WOO X Pro / EU 导航及独立模块引流点击率</div>
+                    <div class="obj-metric-row"><b>交易承接：</b>首页跳出率 &amp; Markets / Active Trading 点击转化</div>
+                    <div class="obj-metric-row"><b>交付提效：</b>前端代码与 RWD 复用率，缩短产研联调周期</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="obj-thesis-visual">
+                <img class="img-light" src="./assets/v8-new-spot-light.png" alt="" />
+                <img class="img-dark" src="./assets/v8-new-spot-dark.png" alt="" />
+                <img class="img-light" src="./assets/v8-new-confidence-light.png" alt="" />
+                <img class="img-dark" src="./assets/v8-new-confidence-dark.png" alt="" />
+                <img class="img-light" src="./assets/v8-new-execution-light.png" alt="" />
+                <img class="img-dark" src="./assets/v8-new-execution-dark.png" alt="" />
+              </div>
+            </div>
+
+            <div class="obj-list" data-inline-group="obj">
+              <div class="obj-row is-clickable" data-focus-id="obj-1" data-anim style="--d:2" tabindex="0" role="button">
+                <span class="obj-row-num">01</span>
+                <div class="obj-row-title"><strong>品牌表达</strong><small>Brand Expression</small></div>
+                <p class="obj-row-desc">以真实产品界面与统一的品牌视觉资产建立专业、连贯的品牌认知。</p>
+              </div>
+
+              <div class="obj-row is-clickable" data-focus-id="obj-2" data-anim style="--d:3" tabindex="0" role="button">
+                <span class="obj-row-num">02</span>
+                <div class="obj-row-title"><strong>产品发现</strong><small>Product Discovery</small></div>
+                <p class="obj-row-desc">通过清晰的生态入口和核心产品模块，帮助用户快速理解 WOO X 的产品能力。</p>
+              </div>
+
+              <div class="obj-row is-clickable" data-focus-id="obj-3" data-anim style="--d:4" tabindex="0" role="button">
+                <span class="obj-row-num">03</span>
+                <div class="obj-row-title"><strong>用户转化</strong><small>User Conversion</small></div>
+                <p class="obj-row-desc">通过首屏注册入口、市场数据及产品入口，缩短用户进入目标业务场景的路径。</p>
+              </div>
+
+              <div class="obj-row is-clickable" data-focus-id="obj-4" data-anim style="--d:5" tabindex="0" role="button">
+                <span class="obj-row-num">04</span>
+                <div class="obj-row-title"><strong>信任建立</strong><small>Trust Building</small></div>
+                <p class="obj-row-desc">通过平台资质、合作伙伴及可验证的储备与交易执行数据，提供更具体的信任依据。</p>
+              </div>
+
+              <div class="obj-row is-clickable" data-focus-id="obj-5" data-anim style="--d:6" tabindex="0" role="button">
+                <span class="obj-row-num">05</span>
+                <div class="obj-row-title"><strong>长期扩展</strong><small>Long-term Scalability</small></div>
+                <p class="obj-row-desc">采用相对独立的模块化设计，适应业务优先级变化及运营内容接入。</p>
+              </div>
+
+              <div class="obj-row is-clickable" data-focus-id="obj-6" data-anim style="--d:7" tabindex="0" role="button">
+                <span class="obj-row-num">06</span>
+                <div class="obj-row-title"><strong>AI 驱动提效</strong><small>AI-Driven Workflow</small></div>
+                <p class="obj-row-desc">引入 AI 辅助设计与代码生成工作流，直接输出含 RWD 的高保真前端原型，大幅缩短产研验证与交付周期。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 04: HOMEPAGE ARCHITECTURE (Interactive Scrollable Preview)
+             ======================================================= -->
+        <section class="slide" data-title="05. Homepage Architecture" data-cn="首页信息架构">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>05 · HOMEPAGE ARCHITECTURE</div>
+              <h2 class="slide-title">Homepage Architecture<span class="cn">首页信息架构</span></h2>
+            </div>
+            <p class="slide-subtitle">从品牌认知、产品发现到信任建立与业务转化。</p>
+          </div>
+
+          <div class="arch-explorer">
+            <div class="arch-browser" data-anim style="--d:1">
+              <div class="arch-browser-bar">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <span>新版WOOX官网完整页面预览</span>
+                <span id="archActiveBadge" style="color:var(--jade-ink); font-weight:600;">01 · Hero</span>
+              </div>
+              <div class="arch-scroll-viewport" id="archScrollViewport">
+                <div class="arch-page-canvas" id="archPageCanvas">
+                  <img class="img-light" src="./assets/v8-fullpage-light.png" alt="新版WOOX官网完整页面预览（浅色）" />
+                  <img class="img-dark" src="./assets/v8-fullpage-dark.png" alt="新版WOOX官网完整页面预览（深色）" />
+
+                  <div class="arch-zone is-active is-clickable" data-arch-zone="arch-1" data-focus-id="arch-1" style="top:0%; height:17.18%;" tabindex="0" role="button" aria-label="01 Hero"></div>
+                  <div class="arch-zone is-clickable" data-arch-zone="arch-2" data-focus-id="arch-2" style="top:17.18%; height:13.24%;" tabindex="0" role="button" aria-label="02 Ecosystem"></div>
+                  <div class="arch-zone is-clickable" data-arch-zone="arch-3" data-focus-id="arch-3" style="top:30.42%; height:13.76%;" tabindex="0" role="button" aria-label="03 Products"></div>
+                  <div class="arch-zone is-clickable" data-arch-zone="arch-4" data-focus-id="arch-4" style="top:44.18%; height:8.87%;" tabindex="0" role="button" aria-label="04 Confidence"></div>
+                  <div class="arch-zone is-clickable" data-arch-zone="arch-5" data-focus-id="arch-5" style="top:53.05%; height:16.02%;" tabindex="0" role="button" aria-label="05 Markets"></div>
+                  <div class="arch-zone is-clickable" data-arch-zone="arch-6" data-focus-id="arch-6" style="top:69.07%; height:13.25%;" tabindex="0" role="button" aria-label="06 Transparency"></div>
+                  <div class="arch-zone is-clickable" data-arch-zone="arch-7" data-focus-id="arch-7" style="top:82.32%; height:9.76%;" tabindex="0" role="button" aria-label="07 Active Trading"></div>
+                  <div class="arch-zone is-clickable" data-arch-zone="arch-8" data-focus-id="arch-8" style="top:92.08%; height:7.92%;" tabindex="0" role="button" aria-label="08 Footer"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-nav-col" id="archNavCol" data-inline-group="arch" data-anim style="--d:2">
+              <article class="arch-nav-row is-active is-clickable" data-arch-nav="arch-1" data-focus-id="arch-1" tabindex="0" role="button">
+                <span class="arch-nav-num">01</span>
+                <div><h3>Hero</h3><p>品牌价值主张、真实产品展示与注册转化</p></div>
+              </article>
+              <article class="arch-nav-row is-clickable" data-arch-nav="arch-2" data-focus-id="arch-2" tabindex="0" role="button">
+                <span class="arch-nav-num">02</span>
+                <div><h3>Ecosystem</h3><p>生态产品认知与分发</p></div>
+              </article>
+              <article class="arch-nav-row is-clickable" data-arch-nav="arch-3" data-focus-id="arch-3" tabindex="0" role="button">
+                <span class="arch-nav-num">03</span>
+                <div><h3>Products</h3><p>核心产品能力展示与业务引流</p></div>
+              </article>
+              <article class="arch-nav-row is-clickable" data-arch-nav="arch-4" data-focus-id="arch-4" tabindex="0" role="button">
+                <span class="arch-nav-num">04</span>
+                <div><h3>Confidence</h3><p>平台实力与信任建立</p></div>
+              </article>
+              <article class="arch-nav-row is-clickable" data-arch-nav="arch-5" data-focus-id="arch-5" tabindex="0" role="button">
+                <span class="arch-nav-num">05</span>
+                <div><h3>Markets</h3><p>市场信息发现与交易引流</p></div>
+              </article>
+              <article class="arch-nav-row is-clickable" data-arch-nav="arch-6" data-focus-id="arch-6" tabindex="0" role="button">
+                <span class="arch-nav-num">06</span>
+                <div><h3>Transparency</h3><p>储备及交易执行数据透明化</p></div>
+              </article>
+              <article class="arch-nav-row is-clickable" data-arch-nav="arch-7" data-focus-id="arch-7" tabindex="0" role="button">
+                <span class="arch-nav-num">07</span>
+                <div><h3>Active Trading</h3><p>专业及进阶交易能力展示</p></div>
+              </article>
+              <article class="arch-nav-row is-clickable" data-arch-nav="arch-8" data-focus-id="arch-8" tabindex="0" role="button">
+                <span class="arch-nav-num">08</span>
+                <div><h3>Footer</h3><p>全站信息索引与服务入口</p></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 06: KEY DESIGN HIGHLIGHTS (2x2 Open Crosshair Gallery)
+             ======================================================= -->
+        <section class="slide" data-title="06. Key Design Highlights" data-cn="核心设计亮点">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>06 · KEY DESIGN HIGHLIGHTS</div>
+              <h2 class="slide-title">Key Design Highlights<span class="cn">核心设计亮点</span></h2>
+            </div>
+            <p class="slide-subtitle">从产品视觉、生态导航、品牌资产到数据透明化。</p>
+          </div>
+
+          <div class="crosshair-grid">
+            <article class="quad is-clickable" data-focus-id="hl-1" data-anim style="--d:1" tabindex="0" role="button">
+              <div class="quad-copy">
+                <div>
+                  <div class="kicker">01 · PRODUCT VISUALS</div>
+                  <h3>Product-first Visuals</h3>
+                  <p>将真实交易界面融入品牌视觉，强化 WOO X 的<span class="hl">专业交易平台形象</span>。</p>
+                  <div class="ba-compare">
+                    <div class="ba-row"><span class="ba-tag">旧版官网</span><span>促销导向与概念插画，脱离真实交易场景</span></div>
+                    <div class="ba-row ba-row--after"><span class="ba-tag">新版WOOX官网</span><span>真实交易界面融入首屏，强化专业深度</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="quad-visual">
+                <img class="ui-thumb img-light" src="./assets/v8-main-trading-interface-light.png" alt="Trading UI" />
+                <img class="ui-thumb img-dark" src="./assets/v8-main-trading-interface.png" alt="Trading UI" />
+              </div>
+            </article>
+
+            <article class="quad is-clickable" data-focus-id="hl-2" data-anim style="--d:2" tabindex="0" role="button">
+              <div class="quad-copy">
+                <div>
+                  <div class="kicker">02 · DISTRIBUTION</div>
+                  <h3>Ecosystem Navigation</h3>
+                  <p>通过全局生态导航与首页独立模块，建立统一的<span class="hl">生态产品分发体系</span>。</p>
+                  <div class="ba-compare">
+                    <div class="ba-row"><span class="ba-tag">旧版官网</span><span>仅顶导纯文字入口，缺乏生态与区域区隔</span></div>
+                    <div class="ba-row ba-row--after"><span class="ba-tag">新版WOOX官网</span><span>全局顶导切换 + 独立生态模块统一分发</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="quad-visual">
+                <div class="eco-compact-box">
+                  <div class="eco-compact-bar">
+                    <span class="eco-tab is-active">WOO X</span>
+                    <span class="eco-tab">Pro</span>
+                    <span class="eco-tab">EU</span>
+                  </div>
+                  <div class="eco-compact-pair">
+                    <div class="eco-compact-tile">
+                      <img class="img-light" src="./assets/v8-woox-pro-logo-light.svg" alt="WOO X Pro" />
+                      <img class="img-dark" src="./assets/v8-woox-pro-logo-dark.svg" alt="WOO X Pro" />
+                      <span>WOO X Pro</span>
+                    </div>
+                    <div class="eco-compact-tile">
+                      <img src="./assets/v8-european-stars.svg" alt="WOO X EU" style="height:26px;" />
+                      <span>WOO X EU</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quad is-clickable" data-focus-id="hl-3" data-anim style="--d:3" tabindex="0" role="button">
+              <div class="quad-copy">
+                <div>
+                  <div class="kicker">03 · BRAND ASSETS</div>
+                  <h3>Reusable Brand Assets</h3>
+                  <p>建立 <span class="hl">9 组适配深浅主题</span>的 3D 品牌视觉资产，支持跨场景复用。</p>
+                  <div class="ba-compare">
+                    <div class="ba-row"><span class="ba-tag">旧版官网</span><span>单色线框插画为主，仅深色模式</span></div>
+                    <div class="ba-row ba-row--after"><span class="ba-tag">新版WOOX官网</span><span>9 组深浅双主题 3D 资产，支持全站复用</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="quad-visual">
+                <div class="dual-theme-assets">
+                  <div class="theme-swatch theme-swatch--light">
+                    <div class="theme-swatch-imgs">
+                      <img src="./assets/v8-new-spot-light.png" alt="Spot Light" />
+                      <img src="./assets/v8-new-confidence-light.png" alt="Confidence Light" />
+                    </div>
+                    <span>Light</span>
+                  </div>
+                  <div class="theme-swatch theme-swatch--dark">
+                    <div class="theme-swatch-imgs">
+                      <img src="./assets/v8-new-spot-dark.png" alt="Spot Dark" />
+                      <img src="./assets/v8-new-confidence-dark.png" alt="Confidence Dark" />
+                    </div>
+                    <span>Dark</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="quad is-clickable" data-focus-id="hl-4" data-anim style="--d:4" tabindex="0" role="button">
+              <div class="quad-copy">
+                <div>
+                  <div class="kicker">04 · TRANSPARENCY</div>
+                  <h3>Interactive Transparency</h3>
+                  <p>将储备证明与交易执行数据转化为<span class="hl">可交互、可探索</span>的信息体验。</p>
+                  <div class="ba-compare">
+                    <div class="ba-row"><span class="ba-tag">旧版官网</span><span>已有平面储备图表，信息密度偏高、交互弱</span></div>
+                    <div class="ba-row ba-row--after"><span class="ba-tag">新版WOOX官网</span><span>3D 储备模型与实时执行对比，按需探索明细</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="quad-visual">
+                <div class="por-hero-stat">
+                  <div class="por-hero-top">
+                    <span>Reserve Ratio</span>
+                    <strong class="gradient-num">125.9%</strong>
+                  </div>
+                  <div class="por-hero-sub">
+                    <span>Total Assets</span>
+                    <b>$57.59M</b>
+                  </div>
+                  <span class="data-example-note">* 已直连当前正式接口，实时拉取更新</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 07: BUSINESS & OPERATIONAL FLEXIBILITY (Typographic Quads + Wireframe)
+             ======================================================= -->
+        <section class="slide" data-title="07. Business & Ops Flexibility" data-cn="业务与运营扩展">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>07 · BUSINESS &amp; OPERATIONAL FLEXIBILITY</div>
+              <h2 class="slide-title">Business &amp; Operational Flexibility<span class="cn">业务与运营扩展</span></h2>
+            </div>
+            <p class="slide-subtitle">在保持品牌一致性的基础上，为业务变化预留空间。</p>
+          </div>
+
+          <div class="flex-editorial">
+            <div class="flex-quads" data-inline-group="flex">
+              <article class="flex-pillar is-clickable" data-focus-id="flex-1" data-anim style="--d:1" tabindex="0" role="button">
+                <div>
+                  <div class="flex-pillar-num">01</div>
+                  <h3>模块化架构</h3>
+                  <p>根据业务优先级调整模块内容及排列顺序。</p>
+                </div>
+              </article>
+
+              <article class="flex-pillar is-clickable" data-focus-id="flex-2" data-anim style="--d:2" tabindex="0" role="button">
+                <div>
+                  <div class="flex-pillar-num">02</div>
+                  <h3>运营扩展空间</h3>
+                  <p>为营销活动、Banner 及奖励计划预留设计接入空间。</p>
+                </div>
+              </article>
+
+              <article class="flex-pillar is-clickable" data-focus-id="flex-3" data-anim style="--d:3" tabindex="0" role="button">
+                <div>
+                  <div class="flex-pillar-num">03</div>
+                  <h3>生态业务扩容</h3>
+                  <p>为新增产品、区域站点及业务模块预留空间。</p>
+                </div>
+              </article>
+
+              <article class="flex-pillar is-clickable" data-focus-id="flex-4" data-anim style="--d:4" tabindex="0" role="button">
+                <div>
+                  <div class="flex-pillar-num">04</div>
+                  <h3>品牌资产复用</h3>
+                  <p>将统一视觉资产延展至运营页、APP 及社媒场景。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="wireframe-col is-clickable" data-inline-solo="true" data-focus-id="flex-slot" data-anim style="--d:3" tabindex="0" role="button">
+              <div class="section-eyebrow">
+                <span>MODULE STRUCTURE · 扩展结构示意</span>
+                <span class="pill">设计层面</span>
+              </div>
+              <div class="slot-stack">
+                <div class="slot-row"><strong>01 · Hero（品牌主张与注册入口）</strong><span>固定首屏</span></div>
+                <div class="slot-row slot-row--insert"><strong>+ 运营扩展预留位（活动 / Banner / 奖励计划）</strong><span>设计预留</span></div>
+                <div class="slot-row"><strong>02 · Ecosystem &amp; 03 · Products</strong><span>可调整顺序与内容</span></div>
+                <div class="slot-row"><strong>04 · Confidence &amp; 05 · Markets</strong><span>可调整顺序与内容</span></div>
+                <div class="slot-row"><strong>06 · Transparency &amp; 07 · Active Trading</strong><span>独立业务模块</span></div>
+                <div class="slot-row slot-row--insert"><strong>+ 底部可选区块（FAQ / 转化引导）</strong><span>设计预留</span></div>
+              </div>
+              <div class="scope-note">
+                说明：以上为设计层面的扩展能力；CMS 配置、动态排序、运营自主发布等具体技术能力需与产品及研发进一步评估确认。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 08: PRODUCT ALIGNMENT (Executive Hairline Matrix)
+             ======================================================= -->
+        <section class="slide" data-title="08. Product Alignment" data-cn="产品共识与待确认事项">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>08 · PRODUCT ALIGNMENT</div>
+              <h2 class="slide-title">Product Alignment<span class="cn">产品共识与待确认事项</span></h2>
+            </div>
+            <p class="slide-subtitle">本次会议需要共同确认的六项核心议题。</p>
+          </div>
+
+          <div class="align-matrix" id="alignGrid">
+            <article class="align-item is-clickable" data-focus-id="al-1" data-align-id="al-1" data-status="pending" data-anim style="--d:1" tabindex="0" role="button">
+              <div class="align-num">01</div>
+              <div>
+                <h3>首页定位</h3>
+                <div class="align-line"><b>设计建议：</b>以品牌表达与产品认知为核心，兼顾注册及交易转化。</div>
+                <div class="align-line align-line--ask"><b>待确认：</b>确认以「品牌认知 + 生态分发」为首要目标，而非纯活动拉新页？</div>
+                <div class="align-note-preview" data-note-preview="al-1"></div>
+              </div>
+              <button class="align-status" type="button" data-toggle-align="al-1" title="点击切换决策状态">待确认</button>
+            </article>
+
+            <article class="align-item is-clickable" data-focus-id="al-2" data-align-id="al-2" data-status="pending" data-anim style="--d:2" tabindex="0" role="button">
+              <div class="align-num">02</div>
+              <div>
+                <h3>信息架构与业务优先级</h3>
+                <div class="align-line"><b>设计建议：</b>以现有八大模块作为基础架构。</div>
+                <div class="align-line align-line--ask"><b>待确认：</b>当前八大模块的排列顺序与展示权重是否符合业务优先级，是否有模块需要前置、精简或合并？</div>
+                <div class="align-note-preview" data-note-preview="al-2"></div>
+              </div>
+              <button class="align-status" type="button" data-toggle-align="al-2" title="点击切换决策状态">待确认</button>
+            </article>
+
+            <article class="align-item is-clickable" data-focus-id="al-3" data-align-id="al-3" data-status="pending" data-anim style="--d:3" tabindex="0" role="button">
+              <div class="align-num">03</div>
+              <div>
+                <h3>生态产品分发</h3>
+                <div class="align-line"><b>设计建议：</b>保留顶部生态切换入口及独立生态模块。</div>
+                <div class="align-line align-line--ask"><b>待确认：</b>WOO X EU 等区域站涉及合规限制，是否需要按 IP 做地区可见性控制与定向跳转？</div>
+                <div class="align-note-preview" data-note-preview="al-3"></div>
+              </div>
+              <button class="align-status" type="button" data-toggle-align="al-3" title="点击切换决策状态">待确认</button>
+            </article>
+
+            <article class="align-item is-clickable" data-focus-id="al-4" data-align-id="al-4" data-status="pending" data-anim style="--d:4" tabindex="0" role="button">
+              <div class="align-num">04</div>
+              <div>
+                <h3>运营内容接入</h3>
+                <div class="align-line"><b>设计建议：</b>预留运营扩展空间，避免默认堆叠营销内容。</div>
+                <div class="align-line align-line--ask"><b>待确认：</b>首期是否需要立即启用 Hero 下方的运营预留位，还是保持纯净版上线？</div>
+                <div class="align-note-preview" data-note-preview="al-4"></div>
+              </div>
+              <button class="align-status" type="button" data-toggle-align="al-4" title="点击切换决策状态">待确认</button>
+            </article>
+
+            <article class="align-item is-clickable" data-focus-id="al-5" data-align-id="al-5" data-status="pending" data-anim style="--d:5" tabindex="0" role="button">
+              <div class="align-num">05</div>
+              <div>
+                <h3>内容与数据</h3>
+                <div class="align-line"><b>设计建议：</b>保留现有内容组织及数据表达方式。</div>
+                <div class="align-line align-line--ask"><b>待确认：</b>确认正式英文及多语言文案、安全资质与机构伙伴名单的提供方。</div>
+                <div class="align-note-preview" data-note-preview="al-5"></div>
+              </div>
+              <button class="align-status" type="button" data-toggle-align="al-5" title="点击切换决策状态">待确认</button>
+            </article>
+
+            <article class="align-item is-clickable" data-focus-id="al-6" data-align-id="al-6" data-status="pending" data-anim style="--d:6" tabindex="0" role="button">
+              <div class="align-num">06</div>
+              <div>
+                <h3>上线与联调范围</h3>
+                <div class="align-line"><b>设计建议：</b>前端页面及 RWD 已接近成品，建议以完整新版WOOX官网方案推进接口联调与上线。</div>
+                <div class="align-line align-line--ask"><b>待确认：</b>确认首期需要接入真实接口的动态模块范围（其余可先以静态/配置化数据上线）。</div>
+                <div class="align-note-preview" data-note-preview="al-6"></div>
+              </div>
+              <button class="align-status" type="button" data-toggle-align="al-6" title="点击切换决策状态">待确认</button>
+            </article>
+          </div>
+          <div class="align-scope-bar" data-anim style="--d:7">
+            * 范围说明：桌面端与移动端（RWD）页面均已同步完成；本次评审聚焦未登录态首页，已登录用户的首页跳转或资产展示逻辑将在共识后进入下一阶段。
+          </div>
+        </section>
+
+        <!-- =======================================================
+             SLIDE 09: NEXT STEPS (Horizontal Keynote Timeline + Q&A Finale)
+             ======================================================= -->
+        <section class="slide" data-title="09. Next Steps" data-cn="后续计划" data-interactive="false">
+          <div class="slide-head" data-script-id="opening" data-anim style="--d:0">
+            <div>
+              <div class="kicker"><span class="kicker-dot"></span>09 · NEXT STEPS</div>
+              <h2 class="slide-title">Next Steps<span class="cn">后续计划</span></h2>
+            </div>
+          </div>
+
+          <div class="next-stage">
+            <div class="horiz-timeline">
+              <div class="horiz-track" data-anim-line style="--d:1"></div>
+
+              <article class="h-step is-first" data-script-id="next-1" data-anim style="--d:1">
+                <div>
+                  <div class="h-node-row"><div class="h-dot">01</div><span class="pill pill--jade">产品共识</span></div>
+                  <h3>完成产品共识与需求确认</h3>
+                  <span class="road-section-label">核心任务</span>
+                  <p class="road-task">汇总六项议题结论，明确首页定位、模块顺序、生态分发、运营接入及内容数据口径。</p>
+                  <div class="h-output">
+                    <span class="road-section-label">预期产出</span>
+                    <strong>业务需求与会议结论</strong>
+                  </div>
+                </div>
+                <div class="h-owner"><span>协作团队</span><b>产品 · 设计</b></div>
+              </article>
+
+              <article class="h-step" data-script-id="next-2" data-anim style="--d:2">
+                <div>
+                  <div class="h-node-row"><div class="h-dot">02</div><span class="pill">方案完善</span></div>
+                  <h3>完善设计方案与内容定稿</h3>
+                  <span class="road-section-label">核心任务</span>
+                  <p class="road-task">依据共识结论调整模块与文案，核对正式资质与合作伙伴信息，输出评审定稿。</p>
+                  <div class="h-output">
+                    <span class="road-section-label">预期产出</span>
+                    <strong>最终设计方案及内容定稿</strong>
+                  </div>
+                </div>
+                <div class="h-owner"><span>协作团队</span><b>设计 · 内容 · 产品</b></div>
+              </article>
+
+              <article class="h-step" data-script-id="next-3" data-anim style="--d:3">
+                <div>
+                  <div class="h-node-row"><div class="h-dot">03</div><span class="pill">工程联调</span></div>
+                  <h3>接口联调与工程化评估</h3>
+                  <span class="road-section-label">核心任务</span>
+                  <p class="road-task">复用设计部通过 AI 工作流产出的前端代码与 RWD 适配，重点评估实时数据接口对接、合规地区判断及 CMS 配置接入成本。</p>
+                  <div class="h-output">
+                    <span class="road-section-label">预期产出</span>
+                    <strong>技术可行性与开发成本评估</strong>
+                  </div>
+                </div>
+                <div class="h-owner"><span>协作团队</span><b>研发 · 设计 · 产品</b></div>
+              </article>
+
+              <article class="h-step" data-script-id="next-4" data-anim style="--d:4">
+                <div>
+                  <div class="h-node-row"><div class="h-dot">04</div><span class="pill">交付排期</span></div>
+                  <h3>确定交付范围与上线计划</h3>
+                  <span class="road-section-label">核心任务</span>
+                  <p class="road-task">结合业务目标与工时评估锁定首期上线范围、排期里程碑及后续分阶段迭代安排。</p>
+                  <div class="h-output">
+                    <span class="road-section-label">预期产出</span>
+                    <strong>首期上线范围及项目排期</strong>
+                  </div>
+                </div>
+                <div class="h-owner"><span>协作团队</span><b>产品 · 设计 · 研发</b></div>
+              </article>
+            </div>
+
+            <div class="qa-finale" data-anim style="--d:5">
+              <div>
+                <h4>Q&amp;A 与讨论</h4>
+                <p>欢迎就首页定位、模块优先级、生态分发及首期上线范围展开讨论。</p>
+              </div>
+              <div class="closing-actions">
+                <button class="ctrl-btn" type="button" onclick="goToSlide(0)" style="height:42px; padding:0 18px;">返回封面</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Focus Spotlight Overlay -->
+      <div class="focus-backdrop" id="focusBackdrop" role="dialog" aria-modal="true" aria-labelledby="focusTitle">
+        <div class="focus-dialog" id="focusDialog">
+          <div class="focus-top">
+            <div class="focus-badges">
+              <span class="focus-index" id="focusIndex">01</span>
+              <span class="pill pill--jade" id="focusTag">DETAIL</span>
+            </div>
+            <button class="ctrl-btn" id="btnCloseFocus" type="button">关闭</button>
+          </div>
+
+          <div class="focus-body-grid" id="focusBodyGrid">
+            <div>
+              <h3 class="focus-title" id="focusTitle"></h3>
+              <div class="focus-subtitle" id="focusSubtitle"></div>
+              <p class="focus-desc" id="focusDesc"></p>
+              <ul class="focus-points" id="focusPoints"></ul>
+              <div class="focus-note-box" id="focusNoteBox">
+                <label for="focusNoteInput">会议讨论结论 / 备注（自动本地保存）</label>
+                <textarea class="focus-note-input" id="focusNoteInput" rows="2" placeholder="输入本次讨论结论或待跟进事项..."></textarea>
+              </div>
+            </div>
+            <div class="focus-media" id="focusMedia" style="display:none;">
+              <img class="img-light" id="focusImgLight" src="" alt="" />
+              <img class="img-dark" id="focusImgDark" src="" alt="" />
+              <small id="focusMediaCaption"></small>
+            </div>
+          </div>
+
+          <div class="focus-compare-grid" id="focusCompareGrid">
+            <div class="focus-compare-pane focus-compare-pane--before">
+              <div class="focus-compare-head">
+                <span class="focus-compare-badge">BEFORE · 旧版官网</span>
+                <span class="focus-compare-label" id="focusBeforeLabel"></span>
+              </div>
+              <div class="focus-compare-frame">
+                <img id="focusBeforeImg" src="" alt="旧版官网实景截图" />
+              </div>
+            </div>
+            <div class="focus-compare-pane focus-compare-pane--after">
+              <div class="focus-compare-head">
+                <span class="focus-compare-badge">AFTER · 新版WOOX官网</span>
+                <span class="focus-compare-label" id="focusAfterLabel"></span>
+              </div>
+              <div class="focus-compare-frame">
+                <img class="img-light" id="focusAfterImgLight" src="" alt="新版WOOX官网实景截图（浅色）" />
+                <img class="img-dark" id="focusAfterImgDark" src="" alt="新版WOOX官网实景截图（深色）" />
+              </div>
+            </div>
+          </div>
+
+          <div class="focus-footer">
+            <div id="focusExtraAction"></div>
+            <div class="focus-nav">
+              <button class="ctrl-btn" id="btnFocusPrev" type="button">← 上一项</button>
+              <span class="focus-counter" id="focusCounter">1 / 5</span>
+              <button class="ctrl-btn" id="btnFocusNext" type="button">下一项 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistent Bottom Bar -->
+      <footer class="stage-footer">
+        <div class="footer-meta">
+          <span class="footer-section-name" id="footerSection">01. Cover</span>
+          <span>·</span>
+          <span id="footerCn">首页改版设计方案宣讲</span>
+        </div>
+
+        <div class="footer-nav">
+          <button class="ctrl-btn ctrl-btn--icon" id="btnPrev" type="button" title="上一页 (←)" aria-label="Previous slide">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span class="slide-counter" id="slideCounter">01 / 09</span>
+          <button class="ctrl-btn ctrl-btn--icon" id="btnNext" type="button" title="下一页 (→)" aria-label="Next slide">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </footer>
+
+      <div class="link-toast" id="linkToast" role="status" aria-live="polite"></div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-overlay" id="overviewOverlay" role="dialog" aria-modal="true" aria-label="Slide overview">
+    <div class="overview-panel">
+      <div class="overview-head">
+        <h3>WOO X Homepage Revamp · 宣讲目录</h3>
+        <button class="ctrl-btn" id="btnCloseOverview" type="button">关闭</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    // 维护约定：本演示页与 public/v8-script-data.js（/v8-script.html 实时口述稿）通过 slideIndex 与 data-focus-id / data-script-id 保持同步，修改演示文案或结构时请同步更新 v8-script-data.js。
+    const SYNC_CHANNEL_NAME = 'woo-v8-presenter-sync';
+    const SYNC_STORAGE_KEY = 'woo-v8-presenter-state-v1';
+    const presenterChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
+
+    function broadcastPresenter(payload) {
+      const msg = { ...payload, source: 'deck', ts: Date.now() };
+      if (presenterChannel) {
+        try { presenterChannel.postMessage(msg); } catch {}
+      }
+      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(msg)); } catch {}
+    }
+
+    // 外部链接集中配置：V8 本地原型地址、组件对比页及 Figma 调研/历史方案链接
+    const V8_PROTOTYPE_URL = 'http://localhost:3000/v8';
+    const FIGMA_LINKS = {
+      researchDoc: 'https://www.figma.com/design/0X3beCbfmaKJdIKKuFd6Qf/WOO-X-New?node-id=198-879&t=As7o59yDvGNfUFOO-11',
+      designExplorations: 'http://localhost:3000/',
+      componentComparison: 'http://localhost:3000/v8/components'
+    };
+
+    const FOCUS_DATA = {
+      // Slide 02: Project Background
+      'bg-1': { index: '背景 01', tag: '品牌演进', title: '品牌演进', subtitle: '关键变化方向', desc: '', points: ['去促销化：减少赠金礼盒与抽象概念插画', '产品化首屏：真实交易界面前置，强化专业心智'] },
+      'bg-2': { index: '背景 02', tag: '业务演进', title: '业务演进', subtitle: '关键变化方向', desc: '', points: ['清晰区隔：明确 WOO X 主站与 Pro / EU 定位', '双入口分发：顶导切换 + 独立生态模块承接'] },
+      'bg-3': { index: '背景 03', tag: '长期建设', title: '长期建设', subtitle: '关键变化方向', desc: '', points: ['模块化结构：业务区块独立，便于按季度调序', '组件沉淀：提炼新版WOOX官网基础组件，支持全站复用'] },
+      'bg-4': { index: '背景 04', tag: 'AI 赋能交付', title: 'AI 赋能交付', subtitle: '关键变化方向', desc: '', points: ['设计直出代码：依托 AI 工作流产出近成品级前端与 RWD 适配', '降本提效：大幅压缩 UI 还原与联调排期，加速官网迭代'] },
+
+      // Slide 03: Project Progress
+      'tl-0': { index: '阶段 01', tag: '已完成', title: '前期研究与竞品分析', subtitle: '阶段产出', desc: '', points: ['覆盖内容：头部交易所叙事、品牌资产与透明度呈现', '沉淀位置：Figma 研究参考文档（见卡片底部入口）'] },
+      'tl-1': { index: '阶段 02', tag: '已完成', title: '多方向设计探索与方案筛选', subtitle: '探索与质量把控', desc: '', points: ['AI 辅助发散：基于研究成果快速探索多套视觉与结构方向', '设计师调教：消除 AI 直出的粗糙感，保障品牌质感与用户信任'] },
+      'tl-2': { index: '阶段 03', tag: '已完成', title: '新版WOOX官网接近成品级前端原型（含 RWD 适配）', subtitle: 'AI 工作流交付优势', desc: '', points: ['Vibe Coding 产出：桌面 / 平板 / 移动端 RWD + 深浅双主题', '研发提效：大幅缩减 UI 还原成本，共识后直入联调评估'] },
+      'tl-3': { index: '阶段 04', tag: '已通过', title: '设计团队内部评审', subtitle: '阶段结论', desc: '', points: ['已收敛项：视觉方向、组件规范、双主题与 3D 资产体系', '当前状态：设计侧达成一致，进入产品评审'] },
+      'tl-4': { index: '阶段 05', tag: '当前阶段', title: '产品团队共识阶段', subtitle: '本次会议目标', desc: '', points: ['核心议题：首页定位 · 模块顺序 · 生态分发 · 联调范围', '会后推进：锁定需求结论 → 定稿与研发接口评估'] },
+
+      // Slide 04: Objectives & Strategy
+      'obj-1': { index: '01 · 品牌表达', tag: '目标与策略', title: '品牌表达 · Brand Expression', subtitle: '落地抓手', desc: '', points: ['首屏视觉：桌面端 + 移动端真实交易界面', '视觉资产：9 组深浅双主题统一 3D 资产'], imgLight: './assets/v8-new-spot-light.png', imgDark: './assets/v8-new-spot-dark.png', caption: '品牌视觉资产示例' },
+      'obj-2': { index: '02 · 产品发现', tag: '目标与策略', title: '产品发现 · Product Discovery', subtitle: '落地抓手', desc: '', points: ['生态分发：顶导 ECO 切换 + Ecosystem 独立模块', '产品矩阵：Spot / Futures / Social / Earn / My WOO'], imgLight: './assets/v8-new-futures-light.png', imgDark: './assets/v8-new-futures-dark.png', caption: '核心产品展示示例' },
+      'obj-3': { index: '03 · 用户转化', tag: '目标与策略', title: '用户转化 · User Conversion', subtitle: '落地抓手', desc: '', points: ['首屏承接：极简邮箱与 Apple / Google 快捷注册', '场景引流：Markets 榜单 + Active Trading 进阶入口'], imgLight: './assets/v8-new-execution-light.png', imgDark: './assets/v8-new-execution-dark.png', caption: '业务场景引流入口' },
+      'obj-4': { index: '04 · 信任建立', tag: '目标与策略', title: '信任建立 · Trust Building', subtitle: '落地抓手', desc: '', points: ['资质背书：安全认证 · Payward 基础设施 · 机构伙伴', '透明验证：交互式 3D 储备证明 + 实时执行滑点对比'], imgLight: './assets/v8-new-confidence-light.png', imgDark: './assets/v8-new-confidence-dark.png', caption: '安全与信任视觉示例' },
+      'obj-5': { index: '05 · 长期扩展', tag: '目标与策略', title: '长期扩展 · Long-term Scalability', subtitle: '落地抓手', desc: '', points: ['模块化排布：区块职责独立，支持按需调序', '运营预留：Hero 下方与底部规范扩展位（技术能力待评估）'], imgLight: './assets/v8-new-api-light.png', imgDark: './assets/v8-new-api-dark.png', caption: '模块化结构设计' },
+      'obj-6': { index: '06 · AI 驱动提效', tag: '目标与策略', title: 'AI 驱动提效 · AI-Driven Workflow', subtitle: '落地抓手', desc: '', points: ['Vibe Coding 工作流：设计直接输出含 RWD 与双主题的高保真前端代码', '产研提效：评审即验证真实交互，大幅压缩 UI 还原与联调周期'] },
+
+      // Slide 05: Homepage Architecture
+      'arch-1': { index: '模块 01', tag: 'Hero', title: 'Hero', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：价值主张 · 邮箱/快捷注册 · 桌面/移动真实界面', '核心职责：首屏品牌定调 + 注册与 App 转化承接'] },
+      'arch-2': { index: '模块 02', tag: 'Ecosystem', title: 'Ecosystem', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：WOO X Pro / WOO X EU 双卡定位与直达入口', '核心职责：呼应顶导切换，前置承接多区域与层级分流'] },
+      'arch-3': { index: '模块 03', tag: 'Products', title: 'Products', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：Spot / Futures / Social / Earn / My WOO 五卡', '设计考虑：3D 资产 + 一句话定位，精简首页信息密度'] },
+      'arch-4': { index: '模块 04', tag: 'Confidence', title: 'Confidence', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：安全认证 · Payward · 机构伙伴（含待确认占位）', '设计考虑：置于 Markets 之前，先建信任再看行情'] },
+      'arch-5': { index: '模块 05', tag: 'Markets', title: 'Markets', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：标的覆盖数（示例 87/222）+ Top Spot / Futures / Traders', '设计考虑：数字表覆盖范围非深度，列表直达交易与榜单'] },
+      'arch-6': { index: '模块 06', tag: 'Transparency', title: 'Transparency', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：3D Proof of Reserves + Live Execution 滑点对比', '设计考虑：默认简洁总览（动态示例），交互按需看明细'] },
+      'arch-7': { index: '模块 07', tag: 'Active Trading', title: 'Active Trading', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：REST/WS API · 高级订单 · 保证金与仓位风控', '设计考虑：独立于基础产品区，服务专业/量化交易员'] },
+      'arch-8': { index: '模块 08', tag: 'Footer', title: 'Footer', subtitle: '构成 · 职责 · 考虑', desc: '', points: ['内容构成：全站产品 · 帮助中心 · 合规条款 · 多语言 · 社媒', '核心职责：结构化底部收口与长尾信息索引'] },
+
+      // Slide 07: Key Design Highlights (Real Before / After Screenshot Comparison)
+      'hl-1': {
+        index: '成果 01', tag: 'Product-first Visuals', title: 'Product-first Visuals · 真实产品界面视觉化', subtitle: 'Before → After',
+        desc: '旧版官网赠金促销插画 → 新版WOOX官网真实交易界面融入首屏',
+        points: ['交付成果：桌面端 + 移动端双主题真实界面视觉', '核心价值：缩短专业度判断路径，首页与交易台体验一致'],
+        compare: {
+          beforeImg: './assets/compare-before-hero.png',
+          beforeLabel: '赠金促销 + 礼盒概念插画',
+          afterLight: './assets/v8-homepage-preview-light.png',
+          afterDark: './assets/v8-homepage-preview-dark.png',
+          afterLabel: '真实桌面 / 移动端交易界面融入首屏'
+        }
+      },
+      'hl-2': {
+        index: '成果 02', tag: 'Ecosystem Navigation', title: 'Ecosystem Navigation · 双入口生态分发机制', subtitle: 'Before → After',
+        desc: '旧版官网纯文字顶导 → 新版WOOX官网顶导切换 + 独立生态模块',
+        points: ['顶部 ECO 菜单：服务老用户一步快速切换', '独立 Ecosystem 双卡：服务新用户清晰识别 Pro / EU 定位'],
+        compare: {
+          beforeImg: './assets/compare-before-eco.png',
+          beforeLabel: '仅顶导纯文字入口，无生态区隔',
+          afterLight: './assets/compare-after-eco-light.png',
+          afterDark: './assets/compare-after-eco-dark.png',
+          afterLabel: '全局 ECO 切换 + 独立 Pro / EU 生态模块'
+        }
+      },
+      'hl-3': {
+        index: '成果 03', tag: 'Reusable Brand Assets', title: 'Reusable Brand Assets · 双主题 3D 视觉资产体系', subtitle: 'Before → After',
+        desc: '旧版官网单色线框深色模式 → 新版WOOX官网 9 组深浅双主题 3D 资产',
+        points: ['资产范围：覆盖核心产品、信任与进阶交易 9 大场景', '复用延展：支持活动落地页、APP 弹窗与社媒物料直接复用'],
+        compare: {
+          beforeImg: './assets/compare-before-assets.png',
+          beforeLabel: '单色线框插画为主，仅深色模式',
+          afterLight: './assets/compare-after-assets-light.png',
+          afterDark: './assets/compare-after-assets-dark.png',
+          afterLabel: '9 组深浅双主题统一 3D 视觉资产'
+        }
+      },
+      'hl-4': {
+        index: '成果 04', tag: 'Interactive Transparency', title: 'Interactive Transparency · 交互式透明度数据展示', subtitle: 'Before → After',
+        desc: '旧版官网平面静态图表 → 新版WOOX官网交互式 3D 储备模型与滑点对比',
+        points: ['3D 储备证明：默认精简总览，交互按需探索币种明细', 'Live Execution：多交易所滑点对比，支持币种与金额维度切换'],
+        compare: {
+          beforeImg: './assets/compare-before-transparency.png',
+          beforeLabel: '平面环形图与柱状图平铺，交互弱',
+          afterLight: './assets/compare-after-transparency-light.png',
+          afterDark: './assets/compare-after-transparency-dark.png',
+          afterLabel: '交互式 3D 储备模型，按需探索币种明细'
+        }
+      },
+
+      // Slide 08: Business & Operational Flexibility
+      'flex-1': { index: '场景 01', tag: '模块化架构', title: '业务重心变化时，调整模块顺序与曝光权重', subtitle: '应用场景与边界', desc: '', points: ['典型场景：季度主推合约/跟单时，前置 Markets 与 Products', '能力边界：设计结构支持；后台动态排序需与研发另行评估'] },
+      'flex-2': { index: '场景 02', tag: '运营扩展空间', title: '大型交易活动或营销活动上线时，接入独立运营模块', subtitle: '应用场景与边界', desc: '', points: ['典型场景：交易赛或奖励活动期，于首屏下方插入独立模块', '能力边界：CMS 配置与自主上下线属待评估技术能力'] },
+      'flex-3': { index: '场景 03', tag: '生态业务扩容', title: '新增产品、区域站点或业务线时，扩充现有模块', subtitle: '应用场景与边界', desc: '', points: ['典型场景：新增区域合规站扩充 Ecosystem，新业务扩充 Products', '能力边界：路由与地区适配需产品与研发同步规划'] },
+      'flex-4': { index: '场景 04', tag: '品牌资产复用', title: '运营页面、APP 及社媒宣传中复用现有品牌视觉资产', subtitle: '应用场景与边界', desc: '', points: ['典型场景：直接复用于活动落地页、APP 引导与社媒海报', '核心价值：全渠道视觉统一，降低重复制作成本'] },
+      'flex-slot': { index: '边界说明', tag: '设计与技术边界', title: '设计扩展能力 vs 技术实现边界', subtitle: '边界区分', desc: '', points: ['设计已具备：固定首屏 + 可调序主干 + 运营/底部预留位', '待研发评估：CMS 后台配置、动态排序与运营自主发版'] },
+
+      // Slide 09: Product Alignment
+      'al-1': { index: '共识项 01', tag: '首页定位', title: '01 · 首页定位', subtitle: '判断项', desc: '确认以「品牌认知 + 生态分发」为首要目标，而非纯活动拉新页？', points: ['设计建议：以品牌表达与产品认知为核心，兼顾首屏注册与行情转化'], alignId: 'al-1' },
+      'al-2': { index: '共识项 02', tag: '信息架构与优先级', title: '02 · 信息架构与业务优先级', subtitle: '确认项', desc: '当前八大模块的排列顺序与展示权重是否符合业务优先级，是否有模块需要前置、精简或合并？', points: ['当前顺序：Hero → Ecosystem → Products → Confidence → Markets → Transparency → Active Trading → Footer'], alignId: 'al-2' },
+      'al-3': { index: '共识项 03', tag: '生态产品分发', title: '03 · 生态产品分发', subtitle: '判断项', desc: 'WOO X EU 等区域站涉及合规限制，是否按 IP 做地区可见性控制与定向跳转？', points: ['当前入口：顶部 ECO 全局切换 + 首页独立 Ecosystem 双卡'], alignId: 'al-3' },
+      'al-4': { index: '共识项 04', tag: '运营内容接入', title: '04 · 运营内容接入', subtitle: '选择题', desc: '首期是否立即启用 Hero 下方运营预留位，还是保持纯净版上线？', points: ['设计预留：Hero 下方与页面底部均已留出规范接入位'], alignId: 'al-4' },
+      'al-5': { index: '共识项 05', tag: '内容与数据', title: '05 · 内容与数据', subtitle: '确认项', desc: '确认正式英文及多语言文案、安全资质与机构伙伴名单的提供方。', points: ['文案确认：正式英文主文案及后续多语言版本提供方', '资质与伙伴：安全认证、Payward 及机构合作伙伴最终展示名单'], alignId: 'al-5' },
+      'al-6': { index: '共识项 06', tag: '上线与联调范围', title: '06 · 上线与联调范围', subtitle: '确认项', desc: '确认首期需接入真实接口的动态模块范围（其余可先以静态/配置化数据上线）。', points: ['落地现状：桌面端与移动端（RWD）前端、双主题及 3D 资产均已接近成品', '范围边界：本次聚焦未登录态首页，已登录态逻辑共识后进入下一阶段'], alignId: 'al-6' }
+    };
+
+    const stage = document.getElementById('deckStage');
+    const slidesRoot = document.getElementById('slidesRoot');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counterEl = document.getElementById('slideCounter');
+    const progressEl = document.getElementById('progressFill');
+    const footerSection = document.getElementById('footerSection');
+    const footerCn = document.getElementById('footerCn');
+    const overviewOverlay = document.getElementById('overviewOverlay');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const iconMoon = document.getElementById('iconMoon');
+    const iconSun = document.getElementById('iconSun');
+
+    const focusBackdrop = document.getElementById('focusBackdrop');
+    const focusIndexEl = document.getElementById('focusIndex');
+    const focusTagEl = document.getElementById('focusTag');
+    const focusTitleEl = document.getElementById('focusTitle');
+    const focusSubtitleEl = document.getElementById('focusSubtitle');
+    const focusDescEl = document.getElementById('focusDesc');
+    const focusPointsEl = document.getElementById('focusPoints');
+    const focusBodyGrid = document.getElementById('focusBodyGrid');
+    const focusMediaEl = document.getElementById('focusMedia');
+    const focusImgLight = document.getElementById('focusImgLight');
+    const focusImgDark = document.getElementById('focusImgDark');
+    const focusMediaCaption = document.getElementById('focusMediaCaption');
+    const focusCounterEl = document.getElementById('focusCounter');
+    const focusExtraAction = document.getElementById('focusExtraAction');
+    const focusNoteBox = document.getElementById('focusNoteBox');
+    const focusNoteInput = document.getElementById('focusNoteInput');
+
+    const ALIGN_STORAGE_KEY = 'woo-v8-alignment-state-v1';
+    const ALIGN_STATUSES = [
+      { key: 'pending', label: '待确认' },
+      { key: 'agreed', label: '已达成共识' },
+      { key: 'revise', label: '需要调整' },
+      { key: 'evaluate', label: '待进一步评估' }
+    ];
+    const ALIGN_STATUS_MAP = Object.fromEntries(ALIGN_STATUSES.map((s) => [s.key, s.label]));
+
+    let current = 0;
+    let activeFocusList = [];
+    let activeFocusIdx = -1;
+    const alignState = {};
+
+    // Ensure all V8 links point to the exact live V8 URL regardless of file:// or port
+    document.querySelectorAll('[data-v8-link]').forEach((a) => {
+      a.href = V8_PROTOTYPE_URL;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    });
+
+    function loadAlignState() {
+      try {
+        const raw = localStorage.getItem(ALIGN_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach((k) => {
+            const entry = parsed[k];
+            if (entry && typeof entry === 'object') {
+              alignState[k] = {
+                status: ALIGN_STATUS_MAP[entry.status] ? entry.status : 'pending',
+                note: typeof entry.note === 'string' ? entry.note : ''
+              };
+            }
+          });
+        }
+      } catch {}
+    }
+
+    function saveAlignState() {
+      try { localStorage.setItem(ALIGN_STORAGE_KEY, JSON.stringify(alignState)); } catch {}
+    }
+
+    function getAlignEntry(id) {
+      if (!alignState[id]) alignState[id] = { status: 'pending', note: '' };
+      return alignState[id];
+    }
+
+    let lastHoverId = null;
+
+    function updateUI() {
+      closeFocus();
+      collapseAllInline();
+      lastHoverId = null;
+      slides.forEach((s, idx) => s.classList.toggle('is-active', idx === current));
+      const pad2 = (n) => String(n).padStart(2, '0');
+      counterEl.textContent = `${pad2(current + 1)} / ${pad2(slides.length)}`;
+      progressEl.style.width = `${((current + 1) / slides.length) * 100}%`;
+      footerSection.textContent = slides[current].dataset.title || '';
+      footerCn.textContent = slides[current].dataset.cn || '';
+      document.getElementById('btnPrev').disabled = current === 0;
+      document.getElementById('btnNext').disabled = current === slides.length - 1;
+      Array.from(overviewGrid.children).forEach((item, idx) => item.classList.toggle('is-active', idx === current));
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', `#${current + 1}`);
+      }
+      broadcastPresenter({
+        type: 'slide',
+        slideIndex: current,
+        theme: document.documentElement.getAttribute('data-v8-theme') || 'light'
+      });
+    }
+
+    function goToSlide(index) { current = Math.max(0, Math.min(slides.length - 1, index)); updateUI(); }
+    function nextSlide() { goToSlide(current + 1); }
+    function prevSlide() { goToSlide(current - 1); }
+
+    function setTheme(theme, shouldBroadcast = true) {
+      document.documentElement.setAttribute('data-v8-theme', theme);
+      iconMoon.style.display = theme === 'light' ? 'block' : 'none';
+      iconSun.style.display = theme === 'dark' ? 'block' : 'none';
+      try { localStorage.setItem('woo-v8-deck-theme', theme); } catch {}
+      if (shouldBroadcast) broadcastPresenter({ type: 'theme', theme });
+    }
+
+    function toggleTheme() { setTheme(document.documentElement.getAttribute('data-v8-theme') === 'dark' ? 'light' : 'dark'); }
+    function toggleOverview(force) { overviewOverlay.classList.toggle('is-open', typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('is-open')); }
+    function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+
+    function syncAlignCard(id) {
+      const card = document.querySelector(`[data-align-id="${id}"]`);
+      if (!card) return;
+      const entry = getAlignEntry(id);
+      card.setAttribute('data-status', entry.status);
+      const badge = card.querySelector('.align-status');
+      if (badge) badge.textContent = ALIGN_STATUS_MAP[entry.status] || '待确认';
+      const preview = card.querySelector(`[data-note-preview="${id}"]`);
+      if (preview) {
+        preview.textContent = entry.note ? `结论：${entry.note}` : '';
+        preview.classList.toggle('has-note', Boolean(entry.note));
+      }
+    }
+
+    function setAlignStatus(id, nextStatus) {
+      if (!ALIGN_STATUS_MAP[nextStatus]) return;
+      getAlignEntry(id).status = nextStatus;
+      saveAlignState();
+      syncAlignCard(id);
+      if (focusBackdrop.classList.contains('is-open')) renderFocusItem();
+    }
+
+    function cycleAlignStatus(id) {
+      const entry = getAlignEntry(id);
+      const idx = ALIGN_STATUSES.findIndex((s) => s.key === entry.status);
+      setAlignStatus(id, ALIGN_STATUSES[(idx + 1) % ALIGN_STATUSES.length].key);
+    }
+
+    function openFocusById(id) {
+      const slideCards = Array.from(slides[current].querySelectorAll('[data-focus-id]'));
+      activeFocusList = [...new Set(slideCards.map((el) => el.dataset.focusId).filter((fid) => FOCUS_DATA[fid]))];
+      activeFocusIdx = activeFocusList.indexOf(id);
+      if (activeFocusIdx === -1) return;
+      renderFocusItem();
+      focusBackdrop.classList.add('is-open');
+    }
+
+    function renderFocusItem() {
+      const id = activeFocusList[activeFocusIdx];
+      const data = FOCUS_DATA[id];
+      if (!data) return;
+
+      focusIndexEl.textContent = data.index;
+      focusTagEl.textContent = data.tag;
+      focusTitleEl.textContent = data.title;
+      focusSubtitleEl.textContent = data.subtitle;
+      focusDescEl.textContent = data.desc;
+
+      focusPointsEl.innerHTML = '';
+      (data.points || []).forEach((pt) => {
+        const li = document.createElement('li');
+        li.textContent = pt;
+        focusPointsEl.appendChild(li);
+      });
+
+      const focusDialogEl = document.getElementById('focusDialog');
+      const focusCompareGrid = document.getElementById('focusCompareGrid');
+      if (data.compare) {
+        focusDialogEl.classList.add('is-compare');
+        focusCompareGrid.classList.add('is-visible');
+        document.getElementById('focusBeforeImg').src = data.compare.beforeImg;
+        document.getElementById('focusBeforeLabel').textContent = data.compare.beforeLabel || '';
+        document.getElementById('focusAfterImgLight').src = data.compare.afterLight;
+        document.getElementById('focusAfterImgDark').src = data.compare.afterDark;
+        document.getElementById('focusAfterLabel').textContent = data.compare.afterLabel || '';
+        focusMediaEl.style.display = 'none';
+        focusBodyGrid.classList.add('no-media');
+      } else {
+        focusDialogEl.classList.remove('is-compare');
+        focusCompareGrid.classList.remove('is-visible');
+        if (data.imgLight && data.imgDark) {
+          focusImgLight.src = data.imgLight;
+          focusImgDark.src = data.imgDark;
+          focusMediaCaption.textContent = data.caption || '';
+          focusMediaEl.style.display = 'flex';
+          focusBodyGrid.classList.remove('no-media');
+        } else {
+          focusMediaEl.style.display = 'none';
+          focusBodyGrid.classList.add('no-media');
+        }
+      }
+
+      focusExtraAction.innerHTML = '';
+      if (data.alignId) {
+        const entry = getAlignEntry(data.alignId);
+        const selector = document.createElement('div');
+        selector.className = 'status-selector';
+        ALIGN_STATUSES.forEach(({ key, label }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `status-opt${entry.status === key ? ' is-selected' : ''}`;
+          btn.dataset.st = key;
+          btn.textContent = label;
+          btn.addEventListener('click', () => setAlignStatus(data.alignId, key));
+          selector.appendChild(btn);
+        });
+        focusExtraAction.appendChild(selector);
+
+        focusNoteBox.classList.add('is-visible');
+        focusNoteInput.value = entry.note || '';
+        focusNoteInput.dataset.alignId = data.alignId;
+      } else {
+        focusNoteBox.classList.remove('is-visible');
+        focusNoteInput.dataset.alignId = '';
+      }
+
+      focusCounterEl.textContent = `${activeFocusIdx + 1} / ${activeFocusList.length}`;
+      document.getElementById('btnFocusPrev').disabled = activeFocusIdx <= 0;
+      document.getElementById('btnFocusNext').disabled = activeFocusIdx >= activeFocusList.length - 1;
+      broadcastPresenter({ type: 'focus', slideIndex: current, itemId: id });
+    }
+
+    focusNoteInput.addEventListener('input', () => {
+      const aid = focusNoteInput.dataset.alignId;
+      if (!aid) return;
+      getAlignEntry(aid).note = focusNoteInput.value.trim();
+      saveAlignState();
+      syncAlignCard(aid);
+    });
+
+    function closeFocus() { focusBackdrop.classList.remove('is-open'); activeFocusIdx = -1; }
+
+    // Cross-window hover sync with /v8-script.html
+    document.querySelectorAll('[data-focus-id], [data-script-id]').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        const sid = el.dataset.scriptId || el.dataset.focusId;
+        if (!sid || sid === lastHoverId) return;
+        lastHoverId = sid;
+        broadcastPresenter({ type: 'hover', slideIndex: current, itemId: sid });
+      });
+    });
+
+    function handleScriptIncoming(msg) {
+      if (!msg || msg.source !== 'script') return;
+      if (msg.type === 'slide' && typeof msg.slideIndex === 'number' && msg.slideIndex !== current) {
+        goToSlide(msg.slideIndex);
+      } else if (msg.type === 'theme' && (msg.theme === 'light' || msg.theme === 'dark')) {
+        setTheme(msg.theme, false);
+      }
+    }
+
+    if (presenterChannel) {
+      presenterChannel.addEventListener('message', (ev) => handleScriptIncoming(ev.data));
+    }
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === SYNC_STORAGE_KEY && ev.newValue) {
+        try { handleScriptIncoming(JSON.parse(ev.newValue)); } catch {}
+      }
+    });
+
+    // In-page expandable cards (Slides 02, 03, 04, 05, 08); Spotlight modal retained for Slides 07 & 09
+    function ensureInlineDetailEl(card, id) {
+      let detail = card.querySelector(':scope > .inline-detail, :scope > div > .inline-detail');
+      if (detail) return detail;
+      const data = FOCUS_DATA[id];
+      if (!data) return null;
+      detail = document.createElement('div');
+      detail.className = 'inline-detail';
+      const pointsHtml = (data.points || []).map((pt) => `<li>${pt}</li>`).join('');
+      detail.innerHTML = `
+        <div class="inline-detail-inner">
+          <div class="inline-detail-head">
+            <span class="inline-detail-sub">${data.subtitle || ''}</span>
+          </div>
+          ${data.desc ? `<p class="inline-detail-desc">${data.desc}</p>` : ''}
+          ${pointsHtml ? `<ul class="inline-detail-points">${pointsHtml}</ul>` : ''}
+        </div>
+      `;
+      const foot = card.querySelector(':scope > .bg-pillar-foot, :scope > .milestone-foot, :scope > .scope-note');
+      if (foot) card.insertBefore(detail, foot);
+      else card.appendChild(detail);
+      return detail;
+    }
+
+    // Pre-mount all inline detail containers so first click transitions smoothly from 0fr -> 1fr
+    document.querySelectorAll('[data-inline-group] > [data-focus-id], [data-inline-solo][data-focus-id]').forEach((card) => {
+      ensureInlineDetailEl(card, card.dataset.focusId);
+    });
+
+    function collapseAllInline(scopeEl = document) {
+      scopeEl.querySelectorAll('[data-inline-group]').forEach((group) => {
+        group.classList.remove('has-expanded');
+        group.querySelectorAll(':scope > [data-focus-id]').forEach((item) => {
+          item.classList.remove('is-expanded', 'is-compressed');
+        });
+      });
+      scopeEl.querySelectorAll('[data-inline-solo]').forEach((solo) => {
+        solo.classList.remove('is-expanded');
+      });
+    }
+
+    function toggleInlineCard(card) {
+      const id = card.dataset.focusId;
+      if (!id || !FOCUS_DATA[id]) return false;
+      const group = card.closest('[data-inline-group]');
+      const isSolo = card.hasAttribute('data-inline-solo');
+      if (!group && !isSolo) return false;
+
+      ensureInlineDetailEl(card, id);
+      const wasExpanded = card.classList.contains('is-expanded');
+
+      if (group) {
+        const siblings = Array.from(group.querySelectorAll(':scope > [data-focus-id]'));
+        if (wasExpanded) {
+          group.classList.remove('has-expanded');
+          siblings.forEach((s) => s.classList.remove('is-expanded', 'is-compressed'));
+        } else {
+          group.classList.add('has-expanded');
+          siblings.forEach((s) => {
+            const match = s === card;
+            s.classList.toggle('is-expanded', match);
+            s.classList.toggle('is-compressed', !match);
+          });
+          broadcastPresenter({ type: 'focus', slideIndex: current, itemId: id });
+          if (group.dataset.inlineGroup === 'arch') setActiveArch(id, true);
+          setTimeout(() => {
+            if (card.classList.contains('is-expanded')) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }, 520);
+        }
+      } else if (isSolo) {
+        card.classList.toggle('is-expanded', !wasExpanded);
+        if (!wasExpanded) {
+          broadcastPresenter({ type: 'focus', slideIndex: current, itemId: id });
+          setTimeout(() => {
+            if (card.classList.contains('is-expanded')) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }, 520);
+        }
+      }
+      return true;
+    }
+
+    function activateFocusTarget(id, triggerEl = null) {
+      if (!id || !FOCUS_DATA[id]) return;
+      // Slide 05 left preview zone click -> expand corresponding right-side module row inline
+      if (triggerEl && triggerEl.hasAttribute('data-arch-zone')) {
+        const navRow = document.querySelector(`[data-arch-nav="${id}"]`);
+        if (navRow && toggleInlineCard(navRow)) return;
+      }
+      const targetCard = triggerEl && (triggerEl.closest('[data-inline-group]') || triggerEl.hasAttribute('data-inline-solo'))
+        ? triggerEl
+        : slides[current]?.querySelector(`[data-inline-group] > [data-focus-id="${id}"], [data-inline-solo][data-focus-id="${id}"]`);
+      if (targetCard && toggleInlineCard(targetCard)) return;
+      openFocusById(id);
+    }
+
+    document.querySelectorAll('[data-focus-id]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-toggle-align]') || e.target.closest('[data-figma-link]') || e.target.closest('a')) return;
+        activateFocusTarget(el.dataset.focusId, el);
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateFocusTarget(el.dataset.focusId, el); }
+      });
+    });
+
+    // Centralized Figma reference links
+    const linkToast = document.getElementById('linkToast');
+    let toastTimer = null;
+    function showLinkToast(msg) {
+      linkToast.textContent = msg;
+      linkToast.classList.add('is-show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => linkToast.classList.remove('is-show'), 2800);
+    }
+
+    document.querySelectorAll('[data-figma-link]').forEach((anchor) => {
+      const key = anchor.dataset.figmaLink;
+      const url = (FIGMA_LINKS[key] || '').trim();
+      if (url) {
+        anchor.href = url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+      } else {
+        anchor.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          showLinkToast(`尚未配置链接：请在 FIGMA_LINKS.${key} 中填入真实 Figma URL`);
+        });
+      }
+    });
+
+    document.querySelectorAll('[data-toggle-align]').forEach((btn) => {
+      btn.addEventListener('click', (e) => { e.stopPropagation(); cycleAlignStatus(btn.dataset.toggleAlign); });
+    });
+
+    // Slide 04: Interactive Scrollable V8 Preview <-> Right Module List Sync
+    const archViewport = document.getElementById('archScrollViewport');
+    const archZones = Array.from(document.querySelectorAll('[data-arch-zone]'));
+    const archNavRows = Array.from(document.querySelectorAll('[data-arch-nav]'));
+    const archActiveBadge = document.getElementById('archActiveBadge');
+    const ARCH_LABELS = {
+      'arch-1': '01 · Hero', 'arch-2': '02 · Ecosystem', 'arch-3': '03 · Products', 'arch-4': '04 · Confidence',
+      'arch-5': '05 · Markets', 'arch-6': '06 · Transparency', 'arch-7': '07 · Active Trading', 'arch-8': '08 · Footer'
+    };
+    let archAutoScrolling = false;
+    let archScrollUnlockTimer = null;
+
+    function setActiveArch(id, scrollIntoView = false) {
+      archZones.forEach((z) => z.classList.toggle('is-active', z.dataset.archZone === id));
+      archNavRows.forEach((r) => r.classList.toggle('is-active', r.dataset.archNav === id));
+      if (archActiveBadge && ARCH_LABELS[id]) archActiveBadge.textContent = ARCH_LABELS[id];
+      if (id && current === 4 && id !== lastHoverId) {
+        lastHoverId = id;
+        broadcastPresenter({ type: 'hover', slideIndex: 4, itemId: id });
+      }
+
+      if (scrollIntoView && archViewport) {
+        const zone = archZones.find((z) => z.dataset.archZone === id);
+        if (zone) {
+          archAutoScrolling = true;
+          const targetTop = Math.max(0, zone.offsetTop - (archViewport.clientHeight - zone.offsetHeight) / 2);
+          archViewport.scrollTo({ top: targetTop, behavior: 'smooth' });
+          if (archScrollUnlockTimer) clearTimeout(archScrollUnlockTimer);
+          archScrollUnlockTimer = setTimeout(() => { archAutoScrolling = false; }, 550);
+        }
+      }
+    }
+
+    archZones.forEach((zone) => {
+      zone.addEventListener('mouseenter', () => setActiveArch(zone.dataset.archZone, false));
+    });
+
+    if (archViewport) {
+      archViewport.addEventListener('scroll', () => {
+        if (archAutoScrolling) return;
+        const mid = archViewport.scrollTop + archViewport.clientHeight * 0.45;
+        for (const z of archZones) {
+          if (mid >= z.offsetTop && mid <= z.offsetTop + z.offsetHeight) {
+            setActiveArch(z.dataset.archZone, false);
+            break;
+          }
+        }
+      }, { passive: true });
+    }
+
+    document.getElementById('btnCloseFocus').addEventListener('click', closeFocus);
+    document.getElementById('btnFocusPrev').addEventListener('click', () => { if (activeFocusIdx > 0) { activeFocusIdx--; renderFocusItem(); } });
+    document.getElementById('btnFocusNext').addEventListener('click', () => { if (activeFocusIdx < activeFocusList.length - 1) { activeFocusIdx++; renderFocusItem(); } });
+    focusBackdrop.addEventListener('click', (e) => { if (e.target === focusBackdrop) closeFocus(); });
+
+    slides.forEach((slide, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'overview-item';
+      btn.innerHTML = `<small>SLIDE ${String(idx + 1).padStart(2, '0')}</small><strong>${slide.dataset.title}</strong><span>${slide.dataset.cn}</span>`;
+      btn.addEventListener('click', () => { goToSlide(idx); toggleOverview(false); });
+      overviewGrid.appendChild(btn);
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', prevSlide);
+    document.getElementById('btnNext').addEventListener('click', nextSlide);
+    document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+    document.getElementById('btnOverview').addEventListener('click', () => toggleOverview());
+    document.getElementById('btnCloseOverview').addEventListener('click', () => toggleOverview(false));
+    document.getElementById('btnFullscreen').addEventListener('click', toggleFullscreen);
+    overviewOverlay.addEventListener('click', (e) => { if (e.target === overviewOverlay) toggleOverview(false); });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (focusBackdrop.classList.contains('is-open')) return closeFocus();
+        if (slides[current]?.querySelector('.is-expanded')) return collapseAllInline(slides[current]);
+        return toggleOverview(false);
+      }
+      if (overviewOverlay.classList.contains('is-open')) return;
+      if (focusBackdrop.classList.contains('is-open')) {
+        if (document.activeElement === focusNoteInput) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); if (activeFocusIdx < activeFocusList.length - 1) { activeFocusIdx++; renderFocusItem(); } }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); if (activeFocusIdx > 0) { activeFocusIdx--; renderFocusItem(); } }
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        if (document.activeElement?.getAttribute('role') === 'button') return;
+        e.preventDefault(); nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
+      else if (e.key === 'End') { e.preventDefault(); goToSlide(slides.length - 1); }
+      else if (e.key === 't' || e.key === 'T') toggleTheme();
+      else if (e.key === 'g' || e.key === 'G') toggleOverview();
+      else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    });
+
+    try {
+      const themeParam = new URLSearchParams(window.location.search).get('theme');
+      const saved = themeParam || localStorage.getItem('woo-v8-deck-theme');
+      if (saved === 'dark' || saved === 'light') setTheme(saved);
+    } catch {}
+
+    const hashMatch = window.location.hash.match(/^#(\d+)$/);
+    if (hashMatch) {
+      const target = parseInt(hashMatch[1], 10) - 1;
+      if (!Number.isNaN(target)) current = Math.max(0, Math.min(slides.length - 1, target));
+    }
+
+    loadAlignState();
+    document.querySelectorAll('[data-align-id]').forEach((card) => syncAlignCard(card.dataset.alignId));
+
+    updateUI();
+    requestAnimationFrame(() => slidesRoot.classList.add('is-ready'));
+    const focusParam = new URLSearchParams(window.location.search).get('focus');
+    if (focusParam && FOCUS_DATA[focusParam]) activateFocusTarget(focusParam);
+  </script>
+</body>
+</html>
